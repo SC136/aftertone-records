@@ -4,19 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f7f2">
-  <title>$title — $artist · $label</title>
+  <title>$title — $artist · Aftertone Records</title>
   <meta name="description" content="$title by $artist. $tagline Listen, read the credits and download the press kit.">
   <meta property="og:type" content="music.song">
+  <meta property="og:site_name" content="Aftertone Records">
   <meta property="og:title" content="$title — $artist">
   <meta property="og:description" content="$tagline">
   <meta property="og:image" content="$share_image">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="$title by $artist, Aftertone Records release artwork">
   <meta property="og:url" content="$canonical">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="$title — $artist">
+  <meta name="twitter:description" content="$tagline">
+  <meta name="twitter:image" content="$share_image">
+  <meta name="twitter:image:alt" content="$title by $artist, Aftertone Records release artwork">
   <link rel="canonical" href="$canonical">
-  <link rel="icon" href="assets/aftertone.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css">
-  <script defer src="player.js"></script>
+  <link rel="icon" href="../../assets/aftertone.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../styles.css">
+  <script defer src="../../player.js"></script>
 </head>
 <body>
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -32,8 +41,8 @@
   </svg>
   <a class="skip" href="#release">Skip to release</a>
   <header class="site-header shell">
-    <a class="brand" href="#release" aria-label="$label home">
-      <img src="assets/aftertone.svg" alt="" width="42" height="42">
+    <a class="brand" href="../../" aria-label="Aftertone Records home">
+      <img src="../../assets/aftertone.svg" alt="" width="42" height="42">
       <span class="wordmark">Aftertone<small>RECORDS</small></span>
     </a>
     <nav aria-label="Main navigation">
@@ -50,7 +59,7 @@
       <div class="hero">
         <img class="hero-art" src="$hero" alt="$hero_alt" fetchpriority="high">
         <div class="hero-content">
-          <div class="kicker"><span class="dash"></span>New single<span class="kicker-split"></span><span class="catalog">$catalog</span></div>
+          <div class="kicker"><span class="dash"></span>$kicker$catalog_badge</div>
           <h1 id="release-title">$title</h1>
           <p class="artist">$artist</p>
           <p class="tagline">$tagline</p>
@@ -87,7 +96,7 @@
       <section id="liner-notes" aria-labelledby="liner-heading" class="liner">
         <h2 id="liner-heading">Liner notes</h2>
         <div class="notes">$notes</div>
-        <ul class="tags" aria-label="Track details"><li>$genre</li><li>$bpm BPM</li><li>$key</li></ul>
+        <ul class="tags" aria-label="Track details">$tags</ul>
       </section>
       <section id="credits" aria-labelledby="credits-heading" class="credits">
         <h2 id="credits-heading">Release credits</h2>
@@ -101,7 +110,7 @@
       <a class="pill press-download" href="$kit" download><svg class="icon"><use href="#download"/></svg>Download kit <small>ZIP</small></a>
     </section>
   </main>
-  <footer class="site-footer shell"><span>$label</span><span>$catalog <b>/</b> $year</span></footer>
+  <footer class="site-footer shell"><span>Aftertone Records</span><span>$catalog_footer$year</span></footer>
   <dialog id="share-dialog" aria-labelledby="share-title">
     <div class="dialog-head"><h2 id="share-title">Share release</h2><button class="close-button" id="close-share" aria-label="Close share dialog" type="button"><svg class="icon"><use href="#close"/></svg></button></div>
     <div class="share-track"><img src="$cover" alt="" width="56" height="56"><div><strong>$title</strong><span>$artist</span></div></div>

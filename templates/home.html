@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f2">
+  <title>Aftertone Records — Independent electronic music</title>
+  <meta name="description" content="Listen to original electronic music from Aftertone Records. Explore the singles, read the liner notes and download the tracks.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Aftertone Records">
+  <meta property="og:title" content="Aftertone Records">
+  <meta property="og:description" content="Original electronic music, built in code. Explore the Aftertone catalogue and play the records.">
+  <meta property="og:url" content="$canonical">
+  <meta property="og:image" content="$share_image">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Aftertone Records with the Tidal Lock and Low Orbit record sleeves">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Aftertone Records">
+  <meta name="twitter:description" content="Original electronic music, built in code. Explore the Aftertone catalogue and play the records.">
+  <meta name="twitter:image" content="$share_image">
+  <meta name="twitter:image:alt" content="Aftertone Records with the Tidal Lock and Low Orbit record sleeves">
+  <link rel="canonical" href="$canonical">
+  <link rel="icon" href="assets/aftertone.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="home.css">
+  <script defer src="home.js"></script>
+</head>
+<body class="label-home">
+  <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="home-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.8c0-.6.6-.9 1.1-.6l12.1 7.2a.7.7 0 0 1 0 1.2L8.1 19.8c-.5.3-1.1 0-1.1-.6z"/></symbol>
+    <symbol id="home-pause" viewBox="0 0 24 24"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></symbol>
+  </svg>
+  <a class="skip" href="#catalogue">Skip to catalogue</a>
+  <header class="label-header shell">
+    <a class="brand" href="./" aria-label="Aftertone Records home"><img src="assets/aftertone.svg" alt="" width="39" height="39"><span class="wordmark">Aftertone<small>RECORDS</small></span></a>
+    <nav aria-label="Main navigation"><a href="#catalogue">Catalogue</a><a href="#label">The label</a></nav>
+  </header>
+  <main class="shell">
+    <section class="label-hero" aria-labelledby="label-title">
+      <div class="label-intro">
+        <p class="label-kicker"><span></span>Independent electronic label</p>
+        <h1 id="label-title">Aftertone<br> Records<span class="title-stop">.</span></h1>
+        <p class="label-deck">Original electronic music, built in code.</p>
+        <div class="label-actions">
+          <button class="pill primary" type="button" data-track="0" hidden><svg aria-hidden="true"><use href="#home-play"/></svg><span>Play $featured_title</span></button>
+          <a href="#catalogue" class="catalogue-link">Browse catalogue</a>
+        </div>
+      </div>
+      <div class="sleeve-display" aria-label="Release sleeves">$sleeves</div>
+    </section>
+    <section id="catalogue" class="catalogue" aria-labelledby="catalogue-title">
+      <div class="catalogue-head"><h2 id="catalogue-title">Release catalogue</h2><span>Singles</span></div>
+      <ul class="catalogue-list">$rows</ul>
+      <div class="listening-bar">
+        <div class="listening-meta"><span class="listening-caption">Catalogue player</span><span id="playing-record">$featured_title · $featured_artist</span></div>
+        <audio id="catalogue-audio" preload="none" src="$featured_audio" controls aria-label="Catalogue audio player"></audio>
+      </div>
+      <p id="play-message" role="status"></p>
+    </section>
+    <section id="label" class="label-about" aria-labelledby="about-heading">
+      <h2 id="about-heading">The label</h2>
+      <p>Aftertone Records is a home for code-generated electronic music. Open a release to hear the single, read its liner notes, or take away the track and artwork in a press kit.</p>
+    </section>
+  </main>
+  <footer class="site-footer shell"><span>Aftertone Records</span><a href="#label-title">Back to top</a></footer>
+</body>
+</html>

@@ -1,4 +1,4 @@
-"""Build the release page and press kit from release.json. Requires Python 3 and FFmpeg."""
+"""Build Aftertone's release pages, press kits, and catalog. Requires Python 3 and FFmpeg."""
 
 from array import array
 from datetime import date
@@ -15,7 +15,10 @@ from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile, ZipInfo
 
 
 ROOT = Path(__file__).resolve().parents[1]
-KIT = "assets/press-kit.zip"
+RELEASES = {
+    "release.json": "assets/press-kit.zip",
+    "tidal-lock.json": "assets/tidal-lock-press-kit.zip",
+}
 PLATFORMS = {
     "spotify": ("Spotify", "https://open.spotify.com/search/"),
     "apple-music": ("Apple Music", "https://music.apple.com/us/search?term="),
@@ -87,7 +90,7 @@ def streaming_section(release):
         buttons.append(
             f'<a class="pill platform-link" href="{escape(url, quote=True)}" target="_blank" '
             f'rel="noopener" aria-label="{label} (opens in a new tab)">'
-            f'<svg aria-hidden="true" viewBox="0 0 24 24"><use href="assets/platforms.svg#{key}"/></svg>'
+            f'<svg aria-hidden="true" viewBox="0 0 24 24"><use href="../../assets/platforms.svg#{key}"/></svg>'
             f'{label}</a>'
         )
     return (
@@ -97,8 +100,11 @@ def streaming_section(release):
     )
 
 
-def build():
-    release = json.loads((ROOT / "release.json").read_text(encoding="utf-8"))
+def build_release(config, kit_path, template, staging):
+    release = json.loads((ROOT / config).read_text(encoding="utf-8"))
+    slug = release["slug"]
+    if not slug or any(c not in "abcdefghijklmnopqrstuvwxyz0123456789-" for c in slug):
+        raise ValueError(f"Invalid release slug: {slug}")
     audio, cover, hero = (asset(release[key]) for key in ("audio", "cover", "hero"))
     released = date.fromisoformat(release["released"])
     canonical = release["canonical"]
@@ -106,46 +112,71 @@ def build():
         raise ValueError("canonical must be an absolute HTTP or HTTPS URL")
 
     bars, duration = waveform(audio)
-    fields = {key: release[key] for key in ("title", "artist", "label", "catalog", "genre", "bpm", "key", "tagline")}
+    fields = {key: release[key] for key in ("title", "artist", "label", "genre", "key", "tagline")}
     fields.update({
         "year": released.year, "released": released.strftime("%b %d, %Y"), "duration": duration,
-        "audio": quote(audio.relative_to(ROOT).as_posix()), "cover": quote(cover.relative_to(ROOT).as_posix()),
-        "hero": quote(hero.relative_to(ROOT).as_posix()), "kit": KIT, "canonical": canonical,
+        "audio": "../../" + quote(audio.relative_to(ROOT).as_posix()),
+        "cover": "../../" + quote(cover.relative_to(ROOT).as_posix()),
+        "hero": "../../" + quote(hero.relative_to(ROOT).as_posix()), "kit": "../../" + kit_path,
+        "canonical": canonical, "kicker": release.get("kicker", "New single"),
     })
-    fields["share_image"] = urljoin(canonical, fields["cover"])
+    fields["share_image"] = urljoin(canonical, f"../../assets/previews/{slug}.jpg")
     fields["hero_alt"] = release.get("hero_alt", "")
     tokens = {key: escape(str(value), quote=True) for key, value in fields.items()}
+    catalog = release.get("catalog", "")
+    tokens["catalog_badge"] = f'<span class="kicker-split"></span><span class="catalog">{escape(catalog)}</span>' if catalog else ""
+    tokens["catalog_footer"] = f'{escape(catalog)} <b>/</b> ' if catalog else ""
+    tags = [fields["genre"]]
+    if release.get("bpm"):
+        tags.append(f'{release["bpm"]} BPM')
+    tags.append(fields["key"])
+    tokens["tags"] = "".join(f'<li>{escape(tag)}</li>' for tag in tags)
     tokens["notes"] = "\n".join(f"<p>{escape(note)}</p>" for note in release["notes"])
     tokens["credits"] = "\n".join(
         f'<div><dt>{escape(credit["role"])}</dt><dd>{escape(credit["name"])}</dd></div>' for credit in release["credits"]
     )
     tokens["waveform"] = bars
     tokens["streaming"] = streaming_section(release)
-    template = Template((ROOT / "templates/page.html").read_text(encoding="utf-8"))
     page = template.substitute(tokens)
 
     press = [
         f'{fields["artist"]} — {fields["title"]}', fields["tagline"], "",
-        f'{fields["label"]} / {fields["catalog"]} / {fields["released"]}',
-        f'{fields["genre"]} / {fields["duration"]} / {fields["bpm"]} BPM / {fields["key"]}',
+        " / ".join(filter(None, [fields["label"], catalog, fields["released"]])),
+        " / ".join([duration, *tags]),
         "", *release["notes"], "", "Credits",
         *(f'{credit["role"]}: {credit["name"]}' for credit in release["credits"]), "",
         *([release["production_note"], ""] if release.get("production_note") else []), canonical, "",
     ]
+    page_path = Path("releases") / slug / "index.html"
+    (staging / page_path).parent.mkdir(parents=True)
+    (staging / page_path).write_bytes(page.encode("utf-8"))
+    (staging / kit_path).parent.mkdir(parents=True, exist_ok=True)
+    with ZipFile(staging / kit_path, "w") as kit:
+        # Use the release date so identical inputs yield identical downloads.
+        stamp = (max(released.year, 1980), released.month, released.day, 0, 0, 0)
+        for source in (cover, audio):
+            kit.writestr(ZipInfo(source.name, stamp), source.read_bytes(), ZIP_STORED)
+        kit.writestr(ZipInfo("release-notes.txt", stamp), "\n".join(press).encode("utf-8"), ZIP_DEFLATED)
+    return page_path, Path(kit_path)
+
+
+def build():
+    template = Template((ROOT / "templates/page.html").read_text(encoding="utf-8"))
     with TemporaryDirectory(dir=ROOT) as temporary:
         staging = Path(temporary)
-        (staging / "index.html").write_bytes(page.encode("utf-8"))
-        with ZipFile(staging / "kit.zip", "w") as kit:
-            # Use the release date so identical inputs yield identical downloads.
-            stamp = (max(released.year, 1980), released.month, released.day, 0, 0, 0)
-            for source in (cover, audio):
-                kit.writestr(ZipInfo(source.name, stamp), source.read_bytes(), ZIP_STORED)
-            kit.writestr(ZipInfo("release-notes.txt", stamp), "\n".join(press).encode("utf-8"), ZIP_DEFLATED)
-        (ROOT / KIT).parent.mkdir(exist_ok=True)
-        (staging / "kit.zip").replace(ROOT / KIT)
-        (staging / "index.html").replace(ROOT / "index.html")
-    print(f'Built index.html and {KIT} for {fields["artist"]} — {fields["title"]} ({duration}).')
+        outputs = []
+        for config, kit_path in RELEASES.items():
+            outputs.extend(build_release(config, kit_path, template, staging))
+        for path in outputs:
+            (ROOT / path).parent.mkdir(parents=True, exist_ok=True)
+            (staging / path).replace(ROOT / path)
+            print(f"Built {path.as_posix()}")
 
 
 if __name__ == "__main__":
+    from build_cards import build_cards
+    from build_home import build_home
+
     build()
+    build_home()
+    build_cards()
