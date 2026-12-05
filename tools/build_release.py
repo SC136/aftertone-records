@@ -1,17 +1,15 @@
 """Build Aftertone's release pages, press kits, and catalog. Requires Python 3 and FFmpeg."""
 
-from array import array
 from datetime import date
 from html import escape
 import json
-from math import sqrt
 from pathlib import Path
 from string import Template
-import subprocess
-import sys
 from tempfile import TemporaryDirectory
 from urllib.parse import quote, urljoin, urlsplit
 from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile, ZipInfo
+
+from build_transport import render_transport, waveform
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -34,37 +32,6 @@ def asset(relative_path):
     if not path.is_file():
         raise FileNotFoundError(path)
     return path
-
-
-def waveform(audio):
-    rate = 8000
-    result = subprocess.run([
-        "ffmpeg", "-nostdin", "-v", "error", "-i", str(audio), "-map", "0:a:0",
-        "-ac", "1", "-ar", str(rate), "-f", "s16le", "pipe:1",
-    ], stdout=subprocess.PIPE, check=True)
-    samples = array("h")
-    samples.frombytes(result.stdout)
-    if sys.byteorder != "little":
-        samples.byteswap()
-    if not samples:
-        raise ValueError(f"No audio samples in {audio}")
-
-    count = min(200, len(samples))
-    strengths = []
-    for i in range(count):
-        window = samples[i * len(samples) // count:(i + 1) * len(samples) // count]
-        rms = sqrt(sum(sample * sample for sample in window) / len(window))
-        peak = max(abs(sample) for sample in window)
-        strengths.append(0.7 * rms + 0.3 * peak)
-
-    ceiling = max(strengths) or 1
-    bars = []
-    for i, strength in enumerate(strengths):
-        height = max(2, round(42 * strength / ceiling))
-        x = (i + 0.5) * 720 / count - 1
-        bars.append(f'<rect x="{x:.1f}" y="{(44 - height) / 2:g}" width="2" height="{height}" rx="1"/>')
-    minutes, seconds = divmod(round(len(samples) / rate), 60)
-    return "".join(bars), f"{minutes}:{seconds:02}"
 
 
 def streaming_section(release):
@@ -100,7 +67,7 @@ def streaming_section(release):
     )
 
 
-def build_release(config, kit_path, template, staging):
+def build_release(config, kit_path, template, staging, waveforms):
     release = json.loads((ROOT / config).read_text(encoding="utf-8"))
     slug = release["slug"]
     if not slug or any(c not in "abcdefghijklmnopqrstuvwxyz0123456789-" for c in slug):
@@ -112,6 +79,7 @@ def build_release(config, kit_path, template, staging):
         raise ValueError("canonical must be an absolute HTTP or HTTPS URL")
 
     bars, duration = waveform(audio)
+    waveforms[slug] = (bars, duration)
     fields = {key: release[key] for key in ("title", "artist", "label", "genre", "key", "tagline")}
     fields.update({
         "year": released.year, "released": released.strftime("%b %d, %Y"), "duration": duration,
@@ -135,7 +103,7 @@ def build_release(config, kit_path, template, staging):
     tokens["credits"] = "\n".join(
         f'<div><dt>{escape(credit["role"])}</dt><dd>{escape(credit["name"])}</dd></div>' for credit in release["credits"]
     )
-    tokens["waveform"] = bars
+    tokens["transport"] = render_transport(release["title"], duration, f'<g id="peaks">{bars}</g>')
     tokens["streaming"] = streaming_section(release)
     page = template.substitute(tokens)
 
@@ -162,21 +130,23 @@ def build_release(config, kit_path, template, staging):
 
 def build():
     template = Template((ROOT / "templates/page.html").read_text(encoding="utf-8"))
+    waveforms = {}
     with TemporaryDirectory(dir=ROOT) as temporary:
         staging = Path(temporary)
         outputs = []
         for config, kit_path in RELEASES.items():
-            outputs.extend(build_release(config, kit_path, template, staging))
+            outputs.extend(build_release(config, kit_path, template, staging, waveforms))
         for path in outputs:
             (ROOT / path).parent.mkdir(parents=True, exist_ok=True)
             (staging / path).replace(ROOT / path)
             print(f"Built {path.as_posix()}")
+    return waveforms
 
 
 if __name__ == "__main__":
     from build_cards import build_cards
     from build_home import build_home
 
-    build()
-    build_home()
+    waveforms = build()
+    build_home(waveforms)
     build_cards()

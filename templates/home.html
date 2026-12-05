@@ -26,12 +26,15 @@
   <link rel="preload" href="assets/fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="home.css">
+  <script defer src="transport.js"></script>
   <script defer src="home.js"></script>
 </head>
 <body class="label-home">
   <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <symbol id="home-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.8c0-.6.6-.9 1.1-.6l12.1 7.2a.7.7 0 0 1 0 1.2L8.1 19.8c-.5.3-1.1 0-1.1-.6z"/></symbol>
-    <symbol id="home-pause" viewBox="0 0 24 24"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M7 4.8c0-.6.6-.9 1.1-.6l12.1 7.2a.7.7 0 0 1 0 1.2L8.1 19.8c-.5.3-1.1 0-1.1-.6z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM14 5h3.5v14H14z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="volume" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a5.7 5.7 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="muted" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></symbol>
   </svg>
   <a class="skip" href="#catalogue">Skip to catalogue</a>
   <header class="label-header shell">
@@ -41,11 +44,11 @@
   <main class="shell">
     <section class="label-hero" aria-labelledby="label-title">
       <div class="label-intro">
-        <p class="label-kicker"><span></span>Independent electronic label</p>
+        <p class="label-kicker">Independent electronic label</p>
         <h1 id="label-title">Aftertone<br> Records<span class="title-stop">.</span></h1>
         <p class="label-deck">Original electronic music, built in code.</p>
         <div class="label-actions">
-          <button class="pill primary" type="button" data-track="0" hidden><svg aria-hidden="true"><use href="#home-play"/></svg><span>Play $featured_title</span></button>
+          <button class="pill primary" type="button" data-track="0" hidden><svg aria-hidden="true"><use href="#play"/></svg><span>Play $featured_title</span></button>
           <a href="#catalogue" class="catalogue-link">Browse catalogue</a>
         </div>
       </div>
@@ -54,9 +57,13 @@
     <section id="catalogue" class="catalogue" aria-labelledby="catalogue-title">
       <div class="catalogue-head"><h2 id="catalogue-title">Release catalogue</h2><span>Singles</span></div>
       <ul class="catalogue-list">$rows</ul>
-      <div class="listening-bar">
-        <div class="listening-meta"><span class="listening-caption">Catalogue player</span><span id="playing-record">$featured_title · $featured_artist</span></div>
-        <audio id="catalogue-audio" preload="none" src="$featured_audio" controls aria-label="Catalogue audio player"></audio>
+      <div class="player" id="player-panel" role="group" aria-label="Catalogue audio player">
+        <div class="track">
+          <img class="thumbnail" src="$featured_cover" alt="Cover of $featured_title" width="58" height="58">
+          <div><div class="track-title">$featured_title</div><div class="track-artist">$featured_artist</div></div>
+        </div>
+        <audio id="catalogue-audio" controls preload="metadata" src="$featured_audio" aria-label="$featured_title by $featured_artist"></audio>
+        $transport
       </div>
       <p id="play-message" role="status"></p>
     </section>

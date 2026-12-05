@@ -60,7 +60,6 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .hero-content { max-width: 58%; }
 .kicker, .hero-format { display: flex; align-items: center; font: 500 .72rem/1.2 var(--mono); text-transform: uppercase; letter-spacing: .13em; }
 .kicker { gap: .74rem; color: #ffa176; }
-.dash { width: 1.65rem; height: 2px; background: #ff8755; }
 .kicker-split { width: 1px; height: .72rem; background: #807c6d; }
 .catalog { color: #e4e0d1; }
 h1,h2,p,dl,dd,ul { margin: 0; }

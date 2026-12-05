@@ -10,18 +10,23 @@ function initCatalogue() {
   const rows = [...document.querySelectorAll(".catalogue-row")];
   const audio = document.querySelector("#catalogue-audio");
   const buttons = [...document.querySelectorAll("[data-track]")];
-  const caption = document.querySelector("#playing-record");
+  const playerButton = document.querySelector(".player-play");
+  const trackTitle = document.querySelector(".player .track-title");
+  const trackArtist = document.querySelector(".player .track-artist");
+  const cover = document.querySelector(".player .thumbnail");
+  const peaks = document.querySelector("#peaks");
+  const transport = createAudioTransport(audio);
   const message = document.querySelector("#play-message");
   let current = 0;
 
   function sync() {
-    for (const button of buttons) {
-      const index = Number(button.dataset.track);
+    for (const button of [...buttons, playerButton]) {
+      const index = button === playerButton ? current : Number(button.dataset.track);
       const playing = index === current && !audio.paused && !audio.ended;
       const label = (playing ? "Pause " : "Play ") + rows[index].dataset.title;
       button.setAttribute("aria-label", label);
       button.setAttribute("aria-pressed", String(playing));
-      button.querySelector("use").setAttribute("href", playing ? "#home-pause" : "#home-play");
+      setIcon(button, playing ? "pause" : "play");
       const text = button.querySelector("span");
       if (text) text.textContent = label;
     }
@@ -32,7 +37,13 @@ function initCatalogue() {
       current = index;
       const track = rows[index].dataset;
       audio.src = track.audio;
-      caption.textContent = track.title + " · " + track.artist;
+      trackTitle.textContent = track.title;
+      trackArtist.textContent = track.artist;
+      cover.src = rows[index].querySelector(".record-name img").src;
+      cover.alt = "Cover of " + track.title;
+      audio.setAttribute("aria-label", track.title + " by " + track.artist);
+      peaks.setAttribute("href", track.peaks);
+      transport.resetPosition(track.title, track.duration);
     }
     message.textContent = "";
     try {
@@ -43,10 +54,10 @@ function initCatalogue() {
     sync();
   }
 
-  for (const button of buttons) {
+  for (const button of [...buttons, playerButton]) {
     button.hidden = false;
     button.addEventListener("click", () => {
-      const index = Number(button.dataset.track);
+      const index = button === playerButton ? current : Number(button.dataset.track);
       if (current === index && !audio.paused) audio.pause();
       else play(index);
     });

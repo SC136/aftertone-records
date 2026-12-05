@@ -6,11 +6,13 @@ from pathlib import Path
 from string import Template
 from urllib.parse import quote
 
+from build_transport import render_transport, waveform
+
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def build_home():
+def build_home(waveforms=None):
     # Catalogue order doubles as the listening order. The first sleeve is featured.
     records = [
         json.loads((ROOT / name).read_text(encoding="utf-8"))
@@ -18,6 +20,7 @@ def build_home():
     ]
     rows = []
     sleeves = []
+    peak_groups = []
     for index, record in enumerate(records):
         title, artist, genre, catalog = (
             escape(record[key], quote=True) for key in ("title", "artist", "genre", "catalog")
@@ -25,18 +28,24 @@ def build_home():
         detail = "releases/" + quote(record["slug"], safe="") + "/"
         cover = quote(record["cover"])
         audio = quote(record["audio"])
+        bars, duration = waveform(ROOT / record["audio"]) if waveforms is None else waveforms[record["slug"]]
+        peak_id = f"peaks-{index}"
+        peak_groups.append(f'<g id="{peak_id}">{bars}</g>')
+        if index == 0:
+            featured_duration = duration
         if index < 2:
             sleeves.append(
                 f'<a class="record-sleeve sleeve-{index}" href="{detail}" aria-label="{title} by {artist}, release page">'
                 f'<img src="{cover}" alt="" width="600" height="600"></a>'
             )
         rows.append(
-            f'<li class="catalogue-row" data-audio="{audio}" data-title="{title}" data-artist="{artist}">'
+            f'<li class="catalogue-row" data-audio="{audio}" data-title="{title}" data-artist="{artist}" '
+            f'data-peaks="#{peak_id}" data-duration="{duration}">'
             f'<a class="record-name" href="{detail}"><img src="{cover}" alt="" width="64" height="64">'
             f'<span><strong>{title}</strong><span>{artist}</span></span></a>'
             f'<span class="record-genre">{genre}</span><span class="record-id">{catalog}</span>'
             f'<button class="row-play" data-track="{index}" type="button" aria-label="Play {title}" hidden>'
-            f'<svg aria-hidden="true"><use href="#home-play"/></svg></button></li>'
+            f'<svg aria-hidden="true"><use href="#play"/></svg></button></li>'
         )
     featured = records[0]
     home_url = featured["canonical"].rsplit("/releases/", 1)[0] + "/"
@@ -44,6 +53,8 @@ def build_home():
     homepage = template.substitute(
         sleeves="\n".join(sleeves), rows="\n".join(rows),
         featured_title=escape(featured["title"]), featured_artist=escape(featured["artist"]),
+        featured_cover=quote(featured["cover"]),
+        transport=render_transport(featured["title"], featured_duration, "".join(peak_groups) + '<use id="peaks" href="#peaks-0"/>'),
         featured_audio=quote(featured["audio"]), share_image=escape(home_url + "assets/previews/aftertone-records.jpg"),
         canonical=escape(home_url),
     )
