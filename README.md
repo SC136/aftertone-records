@@ -2,12 +2,12 @@
 
 A small music-label site for listeners and press. The homepage lets visitors browse the Aftertone catalog and play both tracks in a listening queue. Each single has its own address, waveform player, credits and downloadable press kit.
 
-[Live label homepage](https://sc.is-a.dev/low-orbit-studio/) · [Public source](https://github.com/SC136/low-orbit-studio)
+[Live label homepage](https://sc.is-a.dev/aftertone-records/) · [Public source](https://github.com/SC136/aftertone-records)
 
 | Catalog | Release | Artist | Release data |
 | --- | --- | --- | --- |
-| AT–001 | [Low Orbit](https://sc.is-a.dev/low-orbit-studio/releases/low-orbit/) | Mira Vale | [release.json](release.json) |
-| AT–002 | [Tidal Lock](https://sc.is-a.dev/low-orbit-studio/releases/tidal-lock/) | Juniper Static | [tidal-lock.json](tidal-lock.json) |
+| AT–001 | [Low Orbit](https://sc.is-a.dev/aftertone-records/releases/low-orbit/) | Mira Vale | [release.json](release.json) |
+| AT–002 | [Tidal Lock](https://sc.is-a.dev/aftertone-records/releases/tidal-lock/) | Juniper Static | [tidal-lock.json](tidal-lock.json) |
 
 ## Run locally
 
