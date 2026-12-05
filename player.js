@@ -4,6 +4,7 @@ const seek = document.querySelector("#seek");
 const elapsed = document.querySelector("#elapsed");
 const duration = document.querySelector("#duration");
 const mute = document.querySelector("#mute");
+const volumeLevel = document.querySelector("#volume-level");
 const title = document.querySelector("#release-title").textContent;
 const waveProgress = document.querySelector("#wave-progress");
 const playerStatus = document.querySelector("#player-status");
@@ -80,12 +81,33 @@ seek.addEventListener("keydown", event => {
   audio.currentTime = Math.max(0, Math.min(audio.duration, audio.currentTime + offset));
   syncPosition();
 });
-mute.addEventListener("click", () => { audio.muted = !audio.muted; });
-audio.addEventListener("volumechange", () => {
-  setIcon(mute, audio.muted ? "muted" : "volume");
-  mute.setAttribute("aria-label", audio.muted ? "Unmute audio" : "Mute audio");
-  mute.setAttribute("aria-pressed", String(audio.muted));
+let lastAudibleVolume = audio.volume || 1;
+function syncVolume() {
+  const silent = audio.muted || audio.volume === 0;
+  if (!silent) lastAudibleVolume = audio.volume;
+  const percent = silent ? 0 : Math.round(audio.volume * 100);
+  volumeLevel.value = percent;
+  volumeLevel.setAttribute("aria-valuetext", percent + "%");
+  setIcon(mute, silent ? "muted" : "volume");
+  mute.setAttribute("aria-label", silent ? "Unmute audio" : "Mute audio");
+  mute.setAttribute("aria-pressed", String(silent));
+}
+mute.addEventListener("click", () => {
+  const silent = audio.muted || audio.volume === 0;
+  if (audio.volume === 0) audio.volume = lastAudibleVolume;
+  audio.muted = !silent;
 });
+volumeLevel.addEventListener("input", () => {
+  audio.volume = volumeLevel.valueAsNumber / 100;
+  audio.muted = audio.volume === 0;
+  syncVolume();
+});
+// Some mobile browsers reserve volume control for the device buttons.
+const volumeProbe = new Audio();
+try { volumeProbe.volume = 0.5; } catch { /* The volume property is read-only. */ }
+volumeLevel.hidden = volumeProbe.volume !== 0.5;
+audio.addEventListener("volumechange", syncVolume);
+syncVolume();
 function loadStartTime() {
   const requested = Number(new URL(location.href).searchParams.get("t"));
   if (Number.isFinite(requested) && requested > 0 && requested < audio.duration) audio.currentTime = requested;

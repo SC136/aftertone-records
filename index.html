@@ -74,7 +74,10 @@
             <input id="seek" type="range" aria-label="Seek through Low Orbit" min="0" max="100" step="0.1" value="0">
           </div>
           <div class="clock"><span id="elapsed">0:00</span><span class="clock-divider">/</span><span id="duration">1:16</span></div>
-          <button class="volume" type="button" id="mute" aria-label="Mute audio" aria-pressed="false"><svg class="icon"><use href="#volume"/></svg></button>
+          <div class="volume-controls">
+            <button class="volume" type="button" id="mute" aria-label="Mute audio" aria-pressed="false"><svg class="icon"><use href="#volume"/></svg></button>
+            <input id="volume-level" type="range" min="0" max="100" value="100" aria-label="Playback volume" aria-valuetext="100%">
+          </div>
         </div>
       </div>
       <p class="player-status" id="player-status" role="status"></p>

@@ -97,6 +97,8 @@ h1 { margin: .82rem 0 .34rem -.04em; font-size: clamp(6.25rem,8.8vw,9.25rem); li
 .clock { display: flex; gap: .42rem; align-items: center; color: var(--muted); font: .77rem/1 var(--mono); white-space: nowrap; font-variant-numeric: tabular-nums; }
 #elapsed { color: var(--ink); }
 .clock-divider { color: #9b9a90; }
+.volume-controls { display: flex; align-items: center; flex: none; }
+#volume-level { width: clamp(3.5rem, 6vw, 5rem); height: 44px; margin: 0; accent-color: #b64b26; cursor: pointer; }
 .volume { background: transparent; border: none; min-width: 36px; min-height: 40px; }
 .volume:hover, .close-button:hover { color: #a23c1d; }
 .volume .icon { width: 1.13rem; height: 1.13rem; }
@@ -169,20 +171,26 @@ dialog::backdrop { background: #161812a6; }
   .hero-actions { margin-top: 1.15rem; gap: .5rem; }
   .hero-actions .pill { padding: .65rem .85rem; min-height: 42px; font-size: .83rem; }
   .hero-format { display: none; }
-  .player { display: grid; grid-template-columns: 1fr auto; gap: .45rem .8rem; padding: .8rem; margin-top: .6rem; }
-  .track { grid-column: 1; grid-row: 1; }
+  .player { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: .45rem .4rem; padding: .8rem; margin-top: .6rem; }
+  .track { grid-column: 1; grid-row: 1; min-width: 0; }
+  .track > div { min-width: 0; }
+  .track-title, .track-artist { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .thumbnail { width: 41px; height: 41px; }
   .transport { display: contents; }
-  .player-play { grid-column: 2; grid-row: 1; width: 44px; height: 44px; }
-  .wave { grid-column: 1; grid-row: 2; height: 36px; }
+  .player-play { grid-column: 3; grid-row: 1; width: 44px; height: 44px; justify-self: end; }
+  .wave { grid-column: 1 / 3; grid-row: 2; height: 36px; }
   .waveform { height: 31px; }
-  .clock { grid-column: 2; grid-row: 2; align-self: center; gap: .2rem; font-size: .67rem; }
-  .volume { grid-column: 1; grid-row: 1; justify-self: end; min-width: 44px; min-height: 44px; }
+  .clock { grid-column: 3; grid-row: 2; align-self: center; gap: .2rem; font-size: .67rem; }
+  .volume-controls { grid-column: 2; grid-row: 1; }
+  .volume { min-width: 44px; min-height: 44px; }
   .player audio[controls] { grid-column: 1 / -1; width: 100%; }
   .release-info { grid-template-columns: 1fr; gap: 2rem; margin: 2rem 0; }
   .credits h2 { font-size: 2.25rem; }
   .press { align-items: start; flex-direction: column; padding: 1.3rem 0; }
   .press-icon { display: none; }
+}
+@media (max-width: 360px) {
+  .track .thumbnail { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }
