@@ -21,5 +21,7 @@
   "cover": "assets/low-orbit-cover.jpg",
   "hero": "assets/horizon.webp",
   "hero_alt": "An enormous rust-red moon rising over dark mountain ridges",
+  "streaming_links": {},
+  "demo_streaming_links": true,
   "canonical": "https://sc.is-a.dev/low-orbit-studio/"
 }

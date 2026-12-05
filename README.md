@@ -21,6 +21,10 @@ Open [127.0.0.1:8000](http://127.0.0.1:8000/). Play the track, click the wavefor
 3. With Python 3 and FFmpeg on your PATH, run `python tools/build_release.py`. It rebuilds the page, waveform and press kit from the release data.
 4. Preview the page locally, then publish the updated files together.
 
+### Streaming links
+
+The **Listen on** buttons in this demo search Spotify, Apple Music, YouTube Music, SoundCloud and Bandcamp for the artist and title. To use direct release links, add the HTTPS URLs to `streaming_links` in `release.json` and rebuild. Supported keys are `spotify`, `apple-music`, `youtube-music`, `soundcloud` and `bandcamp`. Once you add a URL, the page shows only the services you supplied. To hide the row until a release is distributed, leave the map empty and set `demo_streaming_links` to `false`.
+
 ## Studio notes
 
 I chose HTML, CSS, and JavaScript so the studio can host the page on GitHub Pages. The browser plays the audio directly. A Python script packages the same release details for press, which saves a manual update each time the credits change.

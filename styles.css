@@ -103,6 +103,13 @@ h1 { margin: .82rem 0 .34rem -.04em; font-size: clamp(6.25rem,8.8vw,9.25rem); li
 .volume:hover, .close-button:hover { color: #a23c1d; }
 .volume .icon { width: 1.13rem; height: 1.13rem; }
 .player-status:not(:empty) { margin: .7rem 0; color: #8c341e; }
+.streaming { display: grid; grid-template-columns: max-content 1fr; align-items: center; gap: .45rem 1.15rem; margin-top: 1.35rem; }
+.streaming h2 { font: 600 .85rem/1.4 "DM Sans", Arial, sans-serif; letter-spacing: 0; }
+.platform-links { display: flex; flex-wrap: wrap; gap: .5rem; }
+.platform-link { background: var(--ink); border-color: var(--ink); color: var(--paper); min-height: 44px; padding: .55rem 1rem; font-size: .85rem; }
+.platform-link:hover { background: #47483e; border-color: #47483e; }
+.platform-link svg { width: 1.1rem; height: 1.1rem; flex: none; fill: currentColor; }
+.streaming-note { grid-column: 2; font-size: .8rem; color: var(--muted); }
 .release-info { margin: 2.65rem 0 2.5rem; display: grid; grid-template-columns: 1.26fr 1fr; gap: clamp(2.5rem,7vw,7.5rem); }
 .release-info section { scroll-margin-top: 1.5rem; }
 h2 { font-size: clamp(2.45rem,3.3vw,3.3rem); letter-spacing: -.045em; line-height: 1.1; }
@@ -152,6 +159,8 @@ dialog::backdrop { background: #161812a6; }
   .release-info { gap: 2rem; grid-template-columns: 1.1fr 1fr; }
 }
 @media (max-width: 640px) {
+  .streaming { grid-template-columns: 1fr; gap: .55rem; }
+  .streaming-note { grid-column: 1; }
   .shell { width: calc(100% - 2rem); }
   .site-header { min-height: 100px; grid-template-columns: 1fr auto; gap: 0; padding-top: .65rem; }
   .brand img { width: 32px; height: 32px; }

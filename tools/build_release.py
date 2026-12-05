@@ -16,6 +16,13 @@ from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 KIT = "assets/press-kit.zip"
+PLATFORMS = {
+    "spotify": ("Spotify", "https://open.spotify.com/search/"),
+    "apple-music": ("Apple Music", "https://music.apple.com/us/search?term="),
+    "youtube-music": ("YouTube Music", "https://music.youtube.com/search?q="),
+    "soundcloud": ("SoundCloud", "https://soundcloud.com/search/sounds?q="),
+    "bandcamp": ("Bandcamp", "https://bandcamp.com/search?q="),
+}
 
 
 def asset(relative_path):
@@ -57,6 +64,39 @@ def waveform(audio):
     return "".join(bars), f"{minutes}:{seconds:02}"
 
 
+def streaming_section(release):
+    links = release.get("streaming_links", {})
+    unknown = links.keys() - PLATFORMS.keys()
+    if unknown:
+        raise ValueError(f"Unknown streaming platforms: {', '.join(sorted(unknown))}")
+
+    note = ""
+    if not links and release.get("demo_streaming_links"):
+        query = quote(f'{release["artist"]} {release["title"]}', safe="")
+        links = {key: search + query for key, (_, search) in PLATFORMS.items()}
+        note = '<p class="streaming-note">Demo links search each platform for this release.</p>'
+    if not links:
+        return ""
+
+    buttons = []
+    for key, url in links.items():
+        label = PLATFORMS[key][0]
+        parsed = urlsplit(url)
+        if parsed.scheme != "https" or not parsed.hostname:
+            raise ValueError(f"{label} link must be an absolute HTTPS URL")
+        buttons.append(
+            f'<a class="pill platform-link" href="{escape(url, quote=True)}" target="_blank" '
+            f'rel="noopener" aria-label="{label} (opens in a new tab)">'
+            f'<svg aria-hidden="true" viewBox="0 0 24 24"><use href="assets/platforms.svg#{key}"/></svg>'
+            f'{label}</a>'
+        )
+    return (
+        '<section class="streaming" aria-labelledby="streaming-title">'
+        '<h2 id="streaming-title">Listen on</h2>'
+        f'<div class="platform-links">{"".join(buttons)}</div>{note}</section>'
+    )
+
+
 def build():
     release = json.loads((ROOT / "release.json").read_text(encoding="utf-8"))
     audio, cover, hero = (asset(release[key]) for key in ("audio", "cover", "hero"))
@@ -80,6 +120,7 @@ def build():
         f'<div><dt>{escape(credit["role"])}</dt><dd>{escape(credit["name"])}</dd></div>' for credit in release["credits"]
     )
     tokens["waveform"] = bars
+    tokens["streaming"] = streaming_section(release)
     template = Template((ROOT / "templates/page.html").read_text(encoding="utf-8"))
     page = template.substitute(tokens)
 
