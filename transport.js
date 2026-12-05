@@ -47,6 +47,7 @@ function createAudioTransport(audio) {
     if (!silent) lastAudibleVolume = audio.volume;
     const percent = silent ? 0 : Math.round(audio.volume * 100);
     volumeLevel.value = percent;
+    volumeLevel.style.setProperty("--volume-fill", percent + "%");
     volumeLevel.setAttribute("aria-valuetext", percent + "%");
     setIcon(mute, silent ? "muted" : "volume");
     mute.setAttribute("aria-label", silent ? "Unmute audio" : "Mute audio");

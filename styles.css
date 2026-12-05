@@ -97,9 +97,59 @@ h1 { margin: .82rem 0 .34rem -.04em; font-size: clamp(6.25rem,8.8vw,9.25rem); li
 #elapsed { color: var(--ink); }
 .clock-divider { color: #9b9a90; }
 .volume-controls { display: flex; align-items: center; flex: none; }
-#volume-level { width: clamp(3.5rem, 6vw, 5rem); height: 44px; margin: 0; accent-color: #b64b26; cursor: pointer; }
+.volume-controls:has(#volume-level:not([hidden])) {
+  padding-inline: 2px 9px;
+  position: relative;
+  isolation: isolate;
+  color: #ecebdc;
+}
+.volume-controls:has(#volume-level:not([hidden]))::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 4px 0;
+  border-radius: 5px;
+  background: #30342d;
+  box-shadow: inset 0 0 0 1px #20231f, inset 0 2px #484d41;
+}
+#volume-level {
+  --volume-fill: 100%;
+  --fader-rail: linear-gradient(to right, #f48253 var(--volume-fill), #717669 var(--volume-fill));
+  --fader-cap: linear-gradient(to right, #b4b5a7, #efeddd 20% 40%, #ac4727 40% 60%, #e2e0d1 60% 80%, #b4b5a7);
+  appearance: none;
+  -webkit-appearance: none;
+  display: block;
+  width: clamp(4rem, 6.7vw, 6rem);
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  /* Two rows of printed scale marks stay fixed while the cap slides. */
+  background:
+    repeating-linear-gradient(90deg, #c2c5b5 0 1px, transparent 1px 25%) left 50% top 9px / calc(100% - 10px) 4px no-repeat,
+    repeating-linear-gradient(90deg, #969d8b 0 1px, transparent 1px 6.25%) left 50% top 11px / calc(100% - 10px) 2px no-repeat;
+  cursor: pointer;
+}
+#volume-level::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--fader-rail); }
+#volume-level::-moz-range-track { height: 4px; border-radius: 2px; background: var(--fader-rail); }
+#volume-level::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px; height: 18px; margin-top: -7px;
+  border: 1px solid #23271f; border-radius: 3px;
+  background: var(--fader-cap); box-shadow: inset 0 1px #fffaf0, 0 1px 2px #131611;
+}
+#volume-level::-moz-range-thumb {
+  box-sizing: border-box; width: 12px; height: 18px;
+  border: 1px solid #23271f; border-radius: 3px;
+  background: var(--fader-cap); box-shadow: inset 0 1px #fffaf0, 0 1px 2px #131611;
+}
+#volume-level:focus-visible { outline-offset: 1px; }
 .volume { background: transparent; border: none; min-width: 36px; min-height: 40px; }
 .volume:hover, .close-button:hover { color: #a23c1d; }
+.volume-controls:has(#volume-level:not([hidden])) .volume { color: inherit; }
+.volume-controls:has(#volume-level:not([hidden])) .volume:hover { color: #ffa079; }
 .volume .icon { width: 1.13rem; height: 1.13rem; }
 .player-status:not(:empty) { margin: .7rem 0; color: #8c341e; }
 .streaming { display: grid; grid-template-columns: max-content 1fr; align-items: center; gap: .45rem 1.15rem; margin-top: 1.35rem; }
@@ -190,6 +240,7 @@ dialog::backdrop { background: #161812a6; }
   .waveform { height: 31px; }
   .clock { grid-column: 3; grid-row: 2; align-self: center; gap: .2rem; font-size: .67rem; }
   .volume-controls { grid-column: 2; grid-row: 1; }
+  #volume-level { width: 3.5rem; }
   .volume { min-width: 44px; min-height: 44px; }
   .player audio[controls] { grid-column: 1 / -1; width: 100%; }
   .release-info { grid-template-columns: 1fr; gap: 2rem; margin: 2rem 0; }
@@ -199,6 +250,15 @@ dialog::backdrop { background: #161812a6; }
 }
 @media (max-width: 360px) {
   .track .thumbnail { display: none; }
+}
+@media (forced-colors: active) {
+  .volume-controls:has(#volume-level:not([hidden])) { color: ButtonText; }
+  .volume-controls:has(#volume-level:not([hidden]))::before { border: 1px solid ButtonText; }
+  #volume-level { background: none; }
+  #volume-level::-webkit-slider-runnable-track { background: CanvasText; }
+  #volume-level::-moz-range-track { background: CanvasText; }
+  #volume-level::-webkit-slider-thumb { background: Highlight; border-color: CanvasText; }
+  #volume-level::-moz-range-thumb { background: Highlight; border-color: CanvasText; }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }
