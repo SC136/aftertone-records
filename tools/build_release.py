@@ -108,7 +108,7 @@ def build_release(config, kit_path, template, staging, waveforms):
     page = template.substitute(tokens)
 
     press = [
-        f'{fields["artist"]} — {fields["title"]}', fields["tagline"], "",
+        f'{fields["title"]} by {fields["artist"]}', fields["tagline"], "",
         " / ".join(filter(None, [fields["label"], catalog, fields["released"]])),
         " / ".join([duration, *tags]),
         "", *release["notes"], "", "Credits",
