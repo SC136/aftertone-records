@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f2">
+  <title>$title — $artist · $label</title>
+  <meta name="description" content="$title by $artist. $tagline Listen, read the credits and download the press kit.">
+  <meta property="og:type" content="music.song">
+  <meta property="og:title" content="$title — $artist">
+  <meta property="og:description" content="$tagline">
+  <meta property="og:image" content="$share_image">
+  <meta property="og:url" content="$canonical">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="$canonical">
+  <link rel="icon" href="assets/aftertone.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="player.js"></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="play" viewBox="0 0 24 24"><path d="M7 4.8c0-.6.6-.9 1.1-.6l12.1 7.2a.7.7 0 0 1 0 1.2L8.1 19.8c-.5.3-1.1 0-1.1-.6z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM14 5h3.5v14H14z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.7"/><circle cx="5.5" cy="12" r="2.7"/><circle cx="18" cy="19" r="2.7"/><path d="m8 10.7 7.6-4.3M8 13.3l7.6 4.3"/></symbol>
+    <symbol id="volume" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a5.7 5.7 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="muted" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></symbol>
+    <symbol id="sleeve" viewBox="0 0 24 24"><path d="M3 6.5a1 1 0 0 1 1-1h6l2 2h8a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+  </svg>
+  <a class="skip" href="#release">Skip to release</a>
+  <header class="site-header shell">
+    <a class="brand" href="#release" aria-label="$label home">
+      <img src="assets/aftertone.svg" alt="" width="42" height="42">
+      <span class="wordmark">Aftertone<small>RECORDS</small></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#release" aria-current="location">Release</a>
+      <a href="#liner-notes">Liner notes</a>
+      <a href="#credits">Credits</a>
+    </nav>
+    <button class="share-button pill" id="share-button" type="button" hidden>
+      <svg class="icon"><use href="#share"/></svg><span>Share release</span>
+    </button>
+  </header>
+  <main class="shell">
+    <section class="release" id="release" aria-labelledby="release-title">
+      <div class="hero">
+        <img class="hero-art" src="$hero" alt="$hero_alt" fetchpriority="high">
+        <div class="hero-content">
+          <div class="kicker"><span class="dash"></span>New single<span class="kicker-split"></span><span class="catalog">$catalog</span></div>
+          <h1 id="release-title">$title</h1>
+          <p class="artist">$artist</p>
+          <p class="tagline">$tagline</p>
+          <div class="hero-actions">
+            <button class="pill primary" data-play type="button" hidden><svg class="icon"><use href="#play"/></svg><span id="hero-play-label">Play single</span></button>
+            <a class="pill secondary" href="$audio" download><svg class="icon"><use href="#download"/></svg>Download track</a>
+          </div>
+        </div>
+        <div class="hero-format"><span class="stereo"><i></i><i></i></span>Stereo recording</div>
+      </div>
+      <div class="player" id="player-panel" role="group" aria-label="Audio player">
+        <div class="track">
+          <img class="thumbnail" src="$cover" alt="Cover of $title" width="58" height="58">
+          <div><div class="track-title">$title</div><div class="track-artist">$artist</div></div>
+        </div>
+        <audio id="audio" controls preload="metadata" src="$audio" aria-label="$title by $artist"></audio>
+        <div class="transport" id="transport" hidden>
+          <button class="circle player-play" type="button" data-play aria-label="Play $title"><svg class="icon"><use href="#play"/></svg></button>
+          <div class="wave" id="wave">
+            <svg class="waveform" viewBox="0 0 720 44" preserveAspectRatio="none" aria-hidden="true"><defs><g id="peaks">$waveform</g></defs><use class="peaks-base" href="#peaks"/><svg id="wave-progress" width="0%" height="44" overflow="hidden"><use class="peaks-played" href="#peaks"/></svg></svg>
+            <input id="seek" type="range" aria-label="Seek through $title" min="0" max="100" step="0.1" value="0">
+          </div>
+          <div class="clock"><span id="elapsed">0:00</span><span class="clock-divider">/</span><span id="duration">$duration</span></div>
+          <button class="volume" type="button" id="mute" aria-label="Mute audio" aria-pressed="false"><svg class="icon"><use href="#volume"/></svg></button>
+        </div>
+      </div>
+      <p class="player-status" id="player-status" role="status"></p>
+    </section>
+    <div class="release-info">
+      <section id="liner-notes" aria-labelledby="liner-heading" class="liner">
+        <h2 id="liner-heading">Liner notes</h2>
+        <div class="notes">$notes</div>
+        <ul class="tags" aria-label="Track details"><li>$genre</li><li>$bpm BPM</li><li>$key</li></ul>
+      </section>
+      <section id="credits" aria-labelledby="credits-heading" class="credits">
+        <h2 id="credits-heading">Release credits</h2>
+        <dl>$credits<div><dt>Release date</dt><dd>$released</dd></div></dl>
+      </section>
+    </div>
+    <section class="press" aria-labelledby="press-heading">
+      <div class="press-intro"><span class="press-icon"><svg class="icon"><use href="#sleeve"/></svg></span><div>
+        <h2 id="press-heading">Press kit</h2><p>Cover artwork, full track and release notes.</p>
+      </div></div>
+      <a class="pill press-download" href="$kit" download><svg class="icon"><use href="#download"/></svg>Download kit <small>ZIP</small></a>
+    </section>
+  </main>
+  <footer class="site-footer shell"><span>$label</span><span>$catalog <b>/</b> $year</span></footer>
+  <dialog id="share-dialog" aria-labelledby="share-title">
+    <div class="dialog-head"><h2 id="share-title">Share release</h2><button class="close-button" id="close-share" aria-label="Close share dialog" type="button"><svg class="icon"><use href="#close"/></svg></button></div>
+    <div class="share-track"><img src="$cover" alt="" width="56" height="56"><div><strong>$title</strong><span>$artist</span></div></div>
+    <label class="link-label" for="release-link">Release link</label>
+    <input id="release-link" type="url" readonly spellcheck="false">
+    <label id="start-option"><input type="checkbox" id="share-time">Start at <span id="share-position">0:00</span></label>
+    <button id="copy-link" class="pill primary" type="button"><svg class="icon"><use href="#copy"/></svg>Copy link</button>
+    <p id="copy-status" role="status"></p>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "title": "Low Orbit",
+  "artist": "Mira Vale",
+  "label": "Aftertone Records",
+  "catalog": "AT–001",
+  "released": "2026-12-05",
+  "genre": "Downtempo electronic",
+  "bpm": 78,
+  "key": "F♯ minor",
+  "tagline": "A downtempo electronic single for the small hours.",
+  "notes": [
+    "Low Orbit began with three falling notes. A low synth answers them, and the drums arrive four bars later.",
+    "Listen for the bell when the beat drops out. Its echo keeps time until the kick returns."
+  ],
+  "credits": [
+    { "role": "Composition & production", "name": "Mira Vale" },
+    { "role": "Artwork", "name": "Aftertone Studio" }
+  ],
+  "production_note": "Mira Vale and Aftertone Records are fictional. The original instrumental was composed and synthesized in Python. The cover uses AI-generated artwork.",
+  "audio": "assets/low-orbit.mp3",
+  "cover": "assets/low-orbit-cover.jpg",
+  "hero": "assets/horizon.webp",
+  "hero_alt": "An enormous rust-red moon rising over dark mountain ridges",
+  "canonical": "https://sc.is-a.dev/low-orbit-studio/"
+}
