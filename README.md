@@ -1,45 +1,61 @@
-# Aftertone Records
+# [![Aftertone Records](docs/readme/aftertone-cover.jpg)](https://sc.is-a.dev/aftertone-records/)
 
-A small music-label site for listeners and press. The homepage lets visitors browse the Aftertone catalog and play both tracks in a listening queue. Each single has its own address, waveform player, credits and downloadable press kit.
+**A release site for music composed in code.** Aftertone is a fictional electronic label with two singles. Each one has a listening page for fans and a downloadable kit for writers, built from the same artwork, audio and credits.
 
-[Live label homepage](https://sc.is-a.dev/aftertone-records/) · [Public source](https://github.com/SC136/aftertone-records)
+**[Listen to Low Orbit](https://sc.is-a.dev/aftertone-records/releases/low-orbit/)** · [Browse the label](https://sc.is-a.dev/aftertone-records/) · [Run locally](#run-locally)
 
-| Catalog | Release | Artist | Release data |
-| --- | --- | --- | --- |
-| AT–001 | [Low Orbit](https://sc.is-a.dev/aftertone-records/releases/low-orbit/) | Mira Vale | [release.json](release.json) |
-| AT–002 | [Tidal Lock](https://sc.is-a.dev/aftertone-records/releases/tidal-lock/) | Juniper Static | [tidal-lock.json](tidal-lock.json) |
+## The catalogue
+
+| Single | Recording | Press kit |
+| --- | --- | --- |
+| **[Low Orbit](https://sc.is-a.dev/aftertone-records/releases/low-orbit/)**<br>Mira Vale | Downtempo electronic · 1:16<br>78 BPM · F♯ minor | [AT–001 ZIP](https://sc.is-a.dev/aftertone-records/assets/press-kit.zip) |
+| **[Tidal Lock](https://sc.is-a.dev/aftertone-records/releases/tidal-lock/)**<br>Juniper Static | Synthwave · 1:30<br>D minor | [AT–002 ZIP](https://sc.is-a.dev/aftertone-records/assets/tidal-lock-press-kit.zip) |
+
+### Inside Low Orbit
+
+The bell opens on E, falls to C♯, then lands on B. At 0:49 the drums drop out for two bars. Listen to the bass pulse under the echo until the kick returns at 0:55. [Cue the break at 0:49](https://sc.is-a.dev/aftertone-records/releases/low-orbit/?t=49)
+
+[![Low Orbit’s player at 0:50, with the audio waveform and volume fader](docs/readme/low-orbit-player.png)](https://sc.is-a.dev/aftertone-records/releases/low-orbit/?t=50)
+
+The waveform comes from the recording itself. Tap it to seek, then select **Start at** in **Share release** to copy that moment. Shared links open paused.
 
 ## Run locally
 
-From the project directory, use Node.js and npm to start a static server with byte-range support for audio seeking. The finished pages and their assets are included.
+The finished site ships in the repo. With Node.js and npm installed, start a local server from the repository root. It supports the byte-range requests browsers use for seeking.
 
 ```sh
 npx --yes http-server@14.1.1 . -p 8000 -a 127.0.0.1 -c-1
 ```
 
-Open [127.0.0.1:8000](http://127.0.0.1:8000/). Pick a single, click its waveform, then choose **Share release** and **Start at** to share that moment. Each press kit includes the MP3, cover and release notes.
+Open [127.0.0.1:8000](http://127.0.0.1:8000/).
 
-## Update a release
+## The studio handoff
 
-1. Put the track, cover and hero artwork in `assets/`.
-2. Edit the single’s JSON file from the catalog above. It holds the credits, release date, liner notes, asset paths and streaming links.
-3. With Python 3 and FFmpeg on your PATH, install the image tools once with `python -m pip install Pillow fonttools Brotli`. Run `python tools/build_release.py` from the project root to rebuild the homepage, release pages, waveforms, press kits and social cards.
-4. Preview the homepage and each single locally, then publish the updated files together.
+If an artist corrects a credit, the studio edits one JSON file. The next build puts the corrected name on the release page and inside the downloadable press notes.
 
-### Streaming links
+1. **Prepare the media.** Put the MP3, square cover and wide hero image in `assets/`.
+2. **Edit the release.** Set the title, artist, paths, liner notes, credits and streaming URLs in [Low Orbit’s config](release.json) or [Tidal Lock’s config](tidal-lock.json). Set `canonical` to the public release URL.
+3. **Build.** With Python 3 and FFmpeg installed, run the commands below. Install the image tools once. Rebuild after each edit to generate the pages, waveforms, press kits and 1200×630 social cards.
+4. **Publish.** Preview locally, commit the source and generated files together, then push to `main`. GitHub Pages serves the finished HTML.
 
-The **Listen on** buttons can search Spotify, Apple Music, YouTube Music, SoundCloud and Bandcamp for a demo release. To use direct links, add HTTPS URLs to `streaming_links` in that single’s JSON file and rebuild. Supported keys are `spotify`, `apple-music`, `youtube-music`, `soundcloud` and `bandcamp`. Once you add a URL, the page shows only the services you supplied. To hide the row until distribution, leave the map empty and set `demo_streaming_links` to `false`.
+```sh
+python -m pip install Pillow fonttools Brotli
+python tools/build_release.py
+```
 
-### Link previews
+<details>
+<summary><strong>Adding a third single or connecting streaming services</strong></summary>
 
-The homepage and each release publish their own canonical URL, Open Graph tags, and Twitter/X large-image card in the static HTML. The build writes three 1200×630 JPEGs to `assets/previews/`. Set each release’s `canonical` URL to its public address before rebuilding for a different host.
+Copy a release config and give it a unique `slug`, catalogue number and asset paths. Register the config and a unique ZIP filename in [the release builder](tools/build_release.py), add it to [the catalogue’s playback order](tools/build_home.py), and include it in [the social card list](tools/build_cards.py). Then build and publish as above. The catalogue’s first two entries supply its featured sleeves.
 
-## Studio notes
+The current streaming buttons are labeled demo searches. Put direct HTTPS release URLs under `streaming_links` using `spotify`, `apple-music`, `youtube-music`, `soundcloud` or `bandcamp`. With links supplied, the page shows those services. To hide the row before distribution, leave the map empty and set `demo_streaming_links` to `false`.
 
-I chose static HTML, CSS and JavaScript so the studio can host the catalog on GitHub Pages. A Python script builds the listener page and the press download from the same credits. Correcting a name takes one edit.
+</details>
 
-Aftertone Records and Mira Vale are fictional. **Low Orbit** is an original AI-assisted production with a synthesized score and generated artwork. To reproduce the track, install NumPy and SciPy, keep FFmpeg on your PATH, and run `python tools/render_track.py`. **Tidal Lock** uses the supplied code-generated recording by Juniper Static and new artwork generated for its Aftertone edition.
+## Production notes
 
-The site uses DM Sans and Instrument Serif. Their SIL Open Font Licenses ship in [assets/fonts](assets/fonts/).
+**Sound.** Low Orbit’s score lives in Python. It synthesizes the bells, pads, bass and drums before FFmpeg encodes the stereo MP3. To render it, install NumPy and SciPy, keep FFmpeg on your path, and run `python tools/render_track.py`. Tidal Lock uses a supplied code-generated recording and artwork made for its Aftertone edition. [Read the score](tools/render_track.py)
 
-Next I’d add a private draft preview so an artist can check the credits and approve the release before it goes live.
+**Design.** Static HTML and CSS carry the record sleeves and liner notes. JavaScript handles the listening queue and timestamp sharing. Each page ships with its own Open Graph and Twitter/X card. The sleeve artwork is AI-generated. Instrument Serif and DM Sans are self-hosted. [Type licenses](assets/fonts/)
+
+**Next for the studio.** Have the builders discover new release configs in one folder, then add a private preview so an artist can sign off on the mix and credits.
