@@ -22,24 +22,30 @@
   <meta name="twitter:image" content="$share_image">
   <meta name="twitter:image:alt" content="Aftertone Records with the Tidal Lock and Low Orbit record sleeves">
   <link rel="canonical" href="$canonical">
+  <link rel="alternate" type="application/rss+xml" title="Aftertone Records releases" href="feed.xml">
   <link rel="icon" href="assets/aftertone.svg" type="image/svg+xml">
+  $jsonld
   <link rel="preload" href="assets/fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="home.css">
+  <script src="theme.js"></script>
   <script defer src="transport.js"></script>
   <script defer src="home.js"></script>
+  <script defer src="shortcuts.js"></script>
+  <script defer src="mediasession.js"></script>
 </head>
 <body class="label-home">
   <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="play" viewBox="0 0 24 24"><path d="M7 4.8c0-.6.6-.9 1.1-.6l12.1 7.2a.7.7 0 0 1 0 1.2L8.1 19.8c-.5.3-1.1 0-1.1-.6z" fill="currentColor" stroke="none"/></symbol>
     <symbol id="pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM14 5h3.5v14H14z" fill="currentColor" stroke="none"/></symbol>
     <symbol id="volume" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a5.7 5.7 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></symbol>
     <symbol id="muted" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></symbol>
   </svg>
   <a class="skip" href="#catalogue">Skip to catalogue</a>
   <header class="label-header shell">
     <a class="brand" href="./" aria-label="Aftertone Records home"><img src="assets/aftertone.svg" alt="" width="39" height="39"><span class="wordmark">Aftertone<small>RECORDS</small></span></a>
-    <nav aria-label="Main navigation"><a href="#catalogue">Catalogue</a><a href="#label">The label</a></nav>
+    <div class="header-actions"><nav aria-label="Main navigation"><a href="#catalogue">Catalogue</a><a href="#label">The label</a></nav><button class="theme-button" id="theme-button" type="button" aria-label="Switch to dark theme"><svg class="icon"><use href="#theme"/></svg></button></div>
   </header>
   <main class="shell">
     <section class="label-hero" aria-labelledby="label-title">
@@ -67,6 +73,7 @@
       </div>
       <p id="play-message" role="status"></p>
     </section>
+    $signup
     <section id="label" class="label-about" aria-labelledby="about-heading">
       <h2 id="about-heading">The label</h2>
       <p>Aftertone Records is a home for code-generated electronic music. Open a release to hear the single, read its liner notes, or take away the track and artwork in a press kit.</p>

@@ -1,0 +1,13 @@
+{
+  "newsletter": {
+    "action": "",
+    "note": "Set action to a form endpoint that accepts POST (Formspree, Buttondown, Formsubmit and similar). While empty, the email form is hidden."
+  },
+  "next_release": {
+    "catalog": "AT-003",
+    "title": "Untitled single",
+    "artist": "Aftertone Records",
+    "date": "2027-02-06",
+    "blurb": "The next Aftertone single is in the studio. Join the list to hear it first."
+  }
+}

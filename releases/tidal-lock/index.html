@@ -22,11 +22,18 @@
   <meta name="twitter:image" content="https://sc.is-a.dev/aftertone-records/assets/previews/tidal-lock.jpg">
   <meta name="twitter:image:alt" content="Tidal Lock by Juniper Static, Aftertone Records release artwork">
   <link rel="canonical" href="https://sc.is-a.dev/aftertone-records/releases/tidal-lock/">
+  <link rel="alternate" type="application/rss+xml" title="Aftertone Records releases" href="../../feed.xml">
   <link rel="icon" href="../../assets/aftertone.svg" type="image/svg+xml">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MusicRecording", "name": "Tidal Lock", "url": "https://sc.is-a.dev/aftertone-records/releases/tidal-lock/", "byArtist": {"@type": "MusicGroup", "name": "Juniper Static"}, "publisher": {"@type": "Organization", "name": "Aftertone Records", "url": "https://sc.is-a.dev/aftertone-records/"}, "genre": "Synthwave", "datePublished": "2026-11-20", "duration": "PT1M30S", "image": "https://sc.is-a.dev/aftertone-records/assets/tidal-lock-cover.jpg", "description": "Four chords, a steady pulse and a lead that hangs in the air.", "audio": {"@type": "AudioObject", "contentUrl": "https://sc.is-a.dev/aftertone-records/assets/tidal-lock.mp3", "encodingFormat": "audio/mpeg", "duration": "PT1M30S"}}</script>
   <link rel="preload" href="../../assets/fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../styles.css">
+  <script src="../../theme.js"></script>
+  <script defer src="../../qr.js"></script>
   <script defer src="../../transport.js"></script>
   <script defer src="../../player.js"></script>
+  <script defer src="../../lyrics.js"></script>
+  <script defer src="../../shortcuts.js"></script>
+  <script defer src="../../mediasession.js"></script>
 </head>
 <body>
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -38,6 +45,7 @@
     <symbol id="muted" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></symbol>
     <symbol id="sleeve" viewBox="0 0 24 24"><path d="M3 6.5a1 1 0 0 1 1-1h6l2 2h8a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></symbol>
     <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
   </svg>
   <a class="skip" href="#release">Skip to release</a>
@@ -48,12 +56,16 @@
     </a>
     <nav aria-label="Main navigation">
       <a href="#release" aria-current="location">Release</a>
+      <a href="#lyrics">Lyrics</a>
       <a href="#liner-notes">Liner notes</a>
       <a href="#credits">Credits</a>
     </nav>
-    <button class="share-button pill" id="share-button" type="button" hidden>
-      <svg class="icon"><use href="#share"/></svg><span>Share release</span>
-    </button>
+    <div class="header-actions">
+      <button class="share-button pill" id="share-button" type="button" hidden>
+        <svg class="icon"><use href="#share"/></svg><span>Share release</span>
+      </button>
+      <button class="theme-button" id="theme-button" type="button" aria-label="Switch to dark theme"><svg class="icon"><use href="#theme"/></svg></button>
+    </div>
   </header>
   <main class="shell">
     <section class="release" id="release" aria-labelledby="release-title">
@@ -93,6 +105,7 @@
       <p class="player-status" id="player-status" role="status"></p>
       <section class="streaming" aria-labelledby="streaming-title"><h2 id="streaming-title">Listen on</h2><div class="platform-links"><a class="pill platform-link" href="https://open.spotify.com/search/Juniper%20Static%20Tidal%20Lock" target="_blank" rel="noopener" aria-label="Spotify (opens in a new tab)"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../../assets/platforms.svg#spotify"/></svg>Spotify</a><a class="pill platform-link" href="https://music.apple.com/us/search?term=Juniper%20Static%20Tidal%20Lock" target="_blank" rel="noopener" aria-label="Apple Music (opens in a new tab)"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../../assets/platforms.svg#apple-music"/></svg>Apple Music</a><a class="pill platform-link" href="https://music.youtube.com/search?q=Juniper%20Static%20Tidal%20Lock" target="_blank" rel="noopener" aria-label="YouTube Music (opens in a new tab)"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../../assets/platforms.svg#youtube-music"/></svg>YouTube Music</a><a class="pill platform-link" href="https://soundcloud.com/search/sounds?q=Juniper%20Static%20Tidal%20Lock" target="_blank" rel="noopener" aria-label="SoundCloud (opens in a new tab)"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../../assets/platforms.svg#soundcloud"/></svg>SoundCloud</a><a class="pill platform-link" href="https://bandcamp.com/search?q=Juniper%20Static%20Tidal%20Lock" target="_blank" rel="noopener" aria-label="Bandcamp (opens in a new tab)"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../../assets/platforms.svg#bandcamp"/></svg>Bandcamp</a></div><p class="streaming-note">Demo links search each platform for this release.</p></section>
     </section>
+    <section class="lyrics" id="lyrics" aria-labelledby="lyrics-title"><div class="lyrics-intro"><h2 id="lyrics-title">Lyrics <span class="demo-tag">Demo</span></h2><p>Demo lyrics, written for this page. The recording is instrumental, so the words are timed to its beat grid rather than sung.</p></div><ol class="lyrics-list" id="lyrics-list" aria-label="Demo lyrics. Select a line to jump to it."><li class="lyric-line" data-start="10.67" data-end="15.33"><span class="word"><span class="syl" data-s="10.67" data-e="11.33">Pale</span></span> <span class="word"><span class="syl" data-s="11.33" data-e="12.00">moon</span></span> <span class="word"><span class="syl" data-s="12.00" data-e="12.80">hangs</span></span> <span class="word"><span class="syl" data-s="12.80" data-e="13.07">o</span><span class="syl" data-s="13.07" data-e="13.60">ver</span></span> <span class="word"><span class="syl" data-s="13.60" data-e="14.13">sil</span><span class="syl" data-s="14.13" data-e="14.67">ver</span></span> <span class="word"><span class="syl" data-s="14.67" data-e="15.33">seas</span></span></li><li class="lyric-line" data-start="16.00" data-end="20.67"><span class="word"><span class="syl" data-s="16.00" data-e="16.47">Wa</span><span class="syl" data-s="16.47" data-e="17.09">ter</span></span> <span class="word"><span class="syl" data-s="17.09" data-e="18.02">turns</span></span> <span class="word"><span class="syl" data-s="18.02" data-e="18.64">but</span></span> <span class="word"><span class="syl" data-s="18.64" data-e="18.96">I</span></span> <span class="word"><span class="syl" data-s="18.96" data-e="19.73">stay</span></span> <span class="word"><span class="syl" data-s="19.73" data-e="20.67">still</span></span></li><li class="lyric-line" data-start="21.33" data-end="26.00"><span class="word"><span class="syl" data-s="21.33" data-e="21.92">Fac</span><span class="syl" data-s="21.92" data-e="22.50">ing</span></span> <span class="word"><span class="syl" data-s="22.50" data-e="23.08">you</span></span> <span class="word"><span class="syl" data-s="23.08" data-e="23.67">the</span></span> <span class="word"><span class="syl" data-s="23.67" data-e="24.54">whole</span></span> <span class="word"><span class="syl" data-s="24.54" data-e="25.12">way</span></span> <span class="word"><span class="syl" data-s="25.12" data-e="26.00">round</span></span></li><li class="lyric-line" data-start="26.67" data-end="31.33"><span class="word"><span class="syl" data-s="26.67" data-e="27.60">Heart</span><span class="syl" data-s="27.60" data-e="28.38">beat</span></span> <span class="word"><span class="syl" data-s="28.38" data-e="28.84">of</span></span> <span class="word"><span class="syl" data-s="28.84" data-e="29.47">the</span></span> <span class="word"><span class="syl" data-s="29.47" data-e="29.93">ti</span><span class="syl" data-s="29.93" data-e="30.56">dal</span></span> <span class="word"><span class="syl" data-s="30.56" data-e="31.33">hill</span></span></li><li class="lyric-line" data-start="42.67" data-end="47.33"><span class="word"><span class="syl" data-s="42.67" data-e="42.98">Ti</span><span class="syl" data-s="42.98" data-e="43.41">dal</span></span> <span class="word"><span class="syl" data-s="43.41" data-e="44.05">lock,</span></span> <span class="word"><span class="syl" data-s="44.05" data-e="44.36">ti</span><span class="syl" data-s="44.36" data-e="44.79">dal</span></span> <span class="word"><span class="syl" data-s="44.79" data-e="45.42">lock,</span></span> <span class="word"><span class="syl" data-s="45.42" data-e="45.85">nev</span><span class="syl" data-s="45.85" data-e="46.17">er</span></span> <span class="word"><span class="syl" data-s="46.17" data-e="46.70">turn</span></span> <span class="word"><span class="syl" data-s="46.70" data-e="46.91">a</span><span class="syl" data-s="46.91" data-e="47.33">way</span></span></li><li class="lyric-line" data-start="48.00" data-end="52.67"><span class="word"><span class="syl" data-s="48.00" data-e="48.36">Ti</span><span class="syl" data-s="48.36" data-e="48.84">dal</span></span> <span class="word"><span class="syl" data-s="48.84" data-e="49.56">lock,</span></span> <span class="word"><span class="syl" data-s="49.56" data-e="49.91">ti</span><span class="syl" data-s="49.91" data-e="50.39">dal</span></span> <span class="word"><span class="syl" data-s="50.39" data-e="51.11">lock,</span></span> <span class="word"><span class="syl" data-s="51.11" data-e="51.71">here</span></span> <span class="word"><span class="syl" data-s="51.71" data-e="52.07">we</span></span> <span class="word"><span class="syl" data-s="52.07" data-e="52.67">stay</span></span></li><li class="lyric-line" data-start="53.33" data-end="58.00"><span class="word"><span class="syl" data-s="53.33" data-e="53.93">Four</span></span> <span class="word"><span class="syl" data-s="53.93" data-e="54.77">chords</span></span> <span class="word"><span class="syl" data-s="54.77" data-e="55.49">turn,</span></span> <span class="word"><span class="syl" data-s="55.49" data-e="55.97">the</span></span> <span class="word"><span class="syl" data-s="55.97" data-e="56.68">pulse</span></span> <span class="word"><span class="syl" data-s="56.68" data-e="57.40">holds</span></span> <span class="word"><span class="syl" data-s="57.40" data-e="58.00">true</span></span></li><li class="lyric-line" data-start="58.67" data-end="63.33"><span class="word"><span class="syl" data-s="58.67" data-e="59.30">Ev</span><span class="syl" data-s="59.30" data-e="60.15">ery</span></span> <span class="word"><span class="syl" data-s="60.15" data-e="61.21">wave</span></span> <span class="word"><span class="syl" data-s="61.21" data-e="62.48">finds</span></span> <span class="word"><span class="syl" data-s="62.48" data-e="63.33">you</span></span></li><li class="lyric-line" data-start="74.67" data-end="79.33"><span class="word"><span class="syl" data-s="74.67" data-e="75.33">Pale</span></span> <span class="word"><span class="syl" data-s="75.33" data-e="76.13">moon,</span></span> <span class="word"><span class="syl" data-s="76.13" data-e="76.80">pale</span></span> <span class="word"><span class="syl" data-s="76.80" data-e="77.60">moon,</span></span> <span class="word"><span class="syl" data-s="77.60" data-e="78.27">fade</span></span> <span class="word"><span class="syl" data-s="78.27" data-e="78.67">to</span></span> <span class="word"><span class="syl" data-s="78.67" data-e="79.33">blue</span></span></li></ol></section>
     <div class="release-info">
       <section id="liner-notes" aria-labelledby="liner-heading" class="liner">
         <h2 id="liner-heading">Liner notes</h2>
@@ -121,8 +134,12 @@
     <label class="link-label" for="release-link">Release link</label>
     <input id="release-link" type="url" readonly spellcheck="false">
     <label id="start-option"><input type="checkbox" id="share-time">Start at <span id="share-position">0:00</span></label>
-    <button id="copy-link" class="pill primary" type="button"><svg class="icon"><use href="#copy"/></svg>Copy link</button>
+    <div class="share-actions">
+      <button id="copy-link" class="pill primary" type="button"><svg class="icon"><use href="#copy"/></svg>Copy link</button>
+      <button id="native-share" class="pill secondary-light" type="button" hidden><svg class="icon"><use href="#share"/></svg>Share…</button>
+    </div>
     <p id="copy-status" role="status"></p>
+    <figure class="qr" id="qr-figure"><div id="qr-code"></div><figcaption>Scan to open on your phone</figcaption></figure>
   </dialog>
 </body>
 </html>

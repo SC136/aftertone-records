@@ -7,6 +7,9 @@ const shareButton = document.querySelector("#share-button");
 const shareTime = document.querySelector("#share-time");
 const releaseLink = document.querySelector("#release-link");
 const copyStatus = document.querySelector("#copy-status");
+const nativeShare = document.querySelector("#native-share");
+const qrFigure = document.querySelector("#qr-figure");
+const qrCode = document.querySelector("#qr-code");
 let sharePosition = 0;
 let shareVersion = 0;
 
@@ -55,6 +58,8 @@ function updateShareLink() {
   url.search = "";
   if (shareTime.checked && sharePosition > 0) url.searchParams.set("t", sharePosition);
   releaseLink.value = url.href;
+  qrCode.innerHTML = qrSvg(url.href);
+  qrFigure.hidden = !qrCode.firstChild;
   copyStatus.textContent = "";
   shareVersion++;
 }
@@ -82,6 +87,14 @@ document.querySelector("#copy-link").addEventListener("click", async () => {
     if (version !== shareVersion) return;
     releaseLink.select();
     copyStatus.textContent = "Link selected. Use your device’s Copy command.";
+  }
+});
+nativeShare.hidden = typeof navigator.share !== "function";
+nativeShare.addEventListener("click", async () => {
+  try {
+    await navigator.share({ title: `${title} · Aftertone Records`, url: releaseLink.value });
+  } catch (error) {
+    if (error.name !== "AbortError") copyStatus.textContent = "Sharing is unavailable. Copy the link instead.";
   }
 });
 shareButton.hidden = typeof dialog.showModal !== "function";

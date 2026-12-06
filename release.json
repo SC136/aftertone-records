@@ -18,6 +18,21 @@
     { "role": "Artwork", "name": "Aftertone Studio" }
   ],
   "production_note": "Mira Vale and Aftertone Records are fictional. The original instrumental was composed and synthesized in Python. The cover uses AI-generated artwork.",
+  "lyrics": {
+    "bpm": 78,
+    "note": "Demo lyrics, written for this page. The recording is instrumental, so the words are timed to its beat grid rather than sung.",
+    "lines": [
+      {"beat": 16, "beats": 7, "text": "The bell falls through the qui-et sky"},
+      {"beat": 24, "beats": 7, "text": "I hold the or-bit, so low and slow"},
+      {"beat": 32, "beats": 7, "text": "Ev-ery ech-o finds its way back home"},
+      {"beat": 40, "beats": 7, "text": "Soft as the dust of a sleep-ing moon"},
+      {"beat": 48, "beats": 7, "text": "Un-der the pulse the whole world sways"},
+      {"beat": 56, "beats": 7, "text": "We drift in cir-cles, nev-er a-lone"},
+      {"beat": 72, "beats": 7, "text": "Low or-bit, low or-bit, hold me here"},
+      {"beat": 80, "beats": 7, "text": "Low or-bit, low or-bit, calm and clear"},
+      {"beat": 88, "beats": 8, "text": "A-bove, a-bove, un-til the end"}
+    ]
+  },
   "audio": "assets/low-orbit.mp3",
   "cover": "assets/low-orbit-cover.jpg",
   "hero": "assets/horizon.webp",

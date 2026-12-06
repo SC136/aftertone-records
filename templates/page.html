@@ -22,11 +22,18 @@
   <meta name="twitter:image" content="$share_image">
   <meta name="twitter:image:alt" content="$title by $artist, Aftertone Records release artwork">
   <link rel="canonical" href="$canonical">
+  <link rel="alternate" type="application/rss+xml" title="Aftertone Records releases" href="../../feed.xml">
   <link rel="icon" href="../../assets/aftertone.svg" type="image/svg+xml">
+  $jsonld
   <link rel="preload" href="../../assets/fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../styles.css">
+  <script src="../../theme.js"></script>
+  <script defer src="../../qr.js"></script>
   <script defer src="../../transport.js"></script>
   <script defer src="../../player.js"></script>
+  <script defer src="../../lyrics.js"></script>
+  <script defer src="../../shortcuts.js"></script>
+  <script defer src="../../mediasession.js"></script>
 </head>
 <body>
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -38,6 +45,7 @@
     <symbol id="muted" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></symbol>
     <symbol id="sleeve" viewBox="0 0 24 24"><path d="M3 6.5a1 1 0 0 1 1-1h6l2 2h8a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></symbol>
     <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
   </svg>
   <a class="skip" href="#release">Skip to release</a>
@@ -48,12 +56,15 @@
     </a>
     <nav aria-label="Main navigation">
       <a href="#release" aria-current="location">Release</a>
-      <a href="#liner-notes">Liner notes</a>
+      $lyrics_nav<a href="#liner-notes">Liner notes</a>
       <a href="#credits">Credits</a>
     </nav>
-    <button class="share-button pill" id="share-button" type="button" hidden>
-      <svg class="icon"><use href="#share"/></svg><span>Share release</span>
-    </button>
+    <div class="header-actions">
+      <button class="share-button pill" id="share-button" type="button" hidden>
+        <svg class="icon"><use href="#share"/></svg><span>Share release</span>
+      </button>
+      <button class="theme-button" id="theme-button" type="button" aria-label="Switch to dark theme"><svg class="icon"><use href="#theme"/></svg></button>
+    </div>
   </header>
   <main class="shell">
     <section class="release" id="release" aria-labelledby="release-title">
@@ -82,6 +93,7 @@
       <p class="player-status" id="player-status" role="status"></p>
       $streaming
     </section>
+    $lyrics
     <div class="release-info">
       <section id="liner-notes" aria-labelledby="liner-heading" class="liner">
         <h2 id="liner-heading">Liner notes</h2>
@@ -107,8 +119,12 @@
     <label class="link-label" for="release-link">Release link</label>
     <input id="release-link" type="url" readonly spellcheck="false">
     <label id="start-option"><input type="checkbox" id="share-time">Start at <span id="share-position">0:00</span></label>
-    <button id="copy-link" class="pill primary" type="button"><svg class="icon"><use href="#copy"/></svg>Copy link</button>
+    <div class="share-actions">
+      <button id="copy-link" class="pill primary" type="button"><svg class="icon"><use href="#copy"/></svg>Copy link</button>
+      <button id="native-share" class="pill secondary-light" type="button" hidden><svg class="icon"><use href="#share"/></svg>Share…</button>
+    </div>
     <p id="copy-status" role="status"></p>
+    <figure class="qr" id="qr-figure"><div id="qr-code"></div><figcaption>Scan to open on your phone</figcaption></figure>
   </dialog>
 </body>
 </html>

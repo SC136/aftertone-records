@@ -9,6 +9,8 @@ from tempfile import TemporaryDirectory
 from urllib.parse import quote, urljoin, urlsplit
 from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile, ZipInfo
 
+from build_lyrics import render_lyrics
+from build_site import release_jsonld
 from build_transport import render_transport, waveform
 
 
@@ -105,6 +107,9 @@ def build_release(config, kit_path, template, staging, waveforms):
     )
     tokens["transport"] = render_transport(release["title"], duration, f'<g id="peaks">{bars}</g>')
     tokens["streaming"] = streaming_section(release)
+    tokens["jsonld"] = release_jsonld(release, duration)
+    tokens["lyrics"] = render_lyrics(release.get("lyrics"))
+    tokens["lyrics_nav"] = '<a href="#lyrics">Lyrics</a>\n      ' if release.get("lyrics") else ""
     page = template.substitute(tokens)
 
     press = [
@@ -150,3 +155,6 @@ if __name__ == "__main__":
     waveforms = build()
     build_home(waveforms)
     build_cards()
+    from build_site import build_site
+
+    build_site()

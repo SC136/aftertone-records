@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sc.is-a.dev/aftertone-records/sitemap.xml

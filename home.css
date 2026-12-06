@@ -1,5 +1,6 @@
 .label-header { display: flex; justify-content: space-between; align-items: center; min-height: 82px; gap: 1.5rem; }
 .label-header nav { display: flex; gap: clamp(1.4rem, 3vw, 3rem); }
+.label-header .header-actions { gap: clamp(1.4rem, 3vw, 3rem); }
 .label-header nav a, .catalogue-link { text-decoration: none; font-weight: 550; font-size: .91rem; }
 .label-header nav a:hover, .site-footer a:hover { color: #a03c1e; }
 .label-hero {
@@ -52,6 +53,20 @@
 .label-about { margin-top: clamp(2.25rem, 4vw, 4.4rem); padding: 2rem 0; display: grid; grid-template-columns: 1fr 1.25fr; gap: 2rem; border-block: 1px solid var(--line); align-items: start; scroll-margin-top: 1rem; }
 .label-about p { color: #4c4d42; max-width: 62ch; font-size: 1.03rem; line-height: 1.65; }
 .site-footer a { text-underline-offset: .22rem; }
+.next-release { margin-top: clamp(2.25rem, 4vw, 4.4rem); padding: 2rem 0; display: grid; grid-template-columns: 1fr 1.25fr; gap: 2rem; border-top: 1px solid var(--line); align-items: center; scroll-margin-top: 1rem; }
+.next-release:not(:has(form)) { grid-template-columns: 1fr; }
+.next-release .label-kicker { color: #a03c1e; }
+.next-release h2 { margin: .35rem 0 .6rem; }
+.next-release p:not(.label-kicker) { color: var(--muted); max-width: 52ch; }
+.signup-form label { display: block; font-size: .86rem; font-weight: 600; margin-bottom: .4rem; }
+.signup-row { display: flex; gap: .6rem; }
+.signup-row input[type="email"] { flex: 1; min-width: 0; border: 1px solid #aaa99e; border-radius: 99px; padding: .65rem 1.1rem; background: #fffefa; color: var(--ink); }
+.signup-row .trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.signup-note { margin-top: .6rem; font-size: .8rem; color: var(--muted); }
+[data-theme="dark"] .next-release .label-kicker { color: #ffab85; }
+[data-theme="dark"] .signup-row input[type="email"] { background: #1d1e17; border-color: #55574a; }
+[data-theme="dark"] .catalogue-head { border-bottom-color: #55574a; }
+[data-theme="dark"] .row-play { border-color: #55574a; }
 @media (max-width: 800px) {
   .label-hero { min-height: 385px; padding: 2.1rem; }
   .label-hero h1 { font-size: clamp(4.7rem, 11vw, 6rem); }
@@ -78,5 +93,7 @@
   .record-name strong { font-size: 1rem; }
   .record-name span span { font-size: .8rem; }
   .record-id { font-size: .66rem; letter-spacing: .05em; }
-  .label-about { grid-template-columns: 1fr; gap: .8rem; padding: 1.5rem 0; }
+  .label-about, .next-release { grid-template-columns: 1fr; gap: .8rem; padding: 1.5rem 0; }
+  .signup-row { flex-direction: column; }
+  .label-header .header-actions { gap: .9rem; }
 }

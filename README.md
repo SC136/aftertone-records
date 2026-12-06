@@ -17,6 +17,8 @@ The bell opens on E, falls to C♯, then lands on B. At 0:49 the drums drop out 
 
 [![Low Orbit’s player at 0:50, with the audio waveform and volume fader](docs/readme/low-orbit-player.png)](https://sc.is-a.dev/aftertone-records/releases/low-orbit/?t=50)
 
+Each release page also carries clearly labelled demo lyrics. The recordings are instrumental, so the words sit on the beat grid and are timed per syllable. Edit the `lyrics` block in a release config: `bpm`, then lines with `beat`, `beats` and `text`, where `-` splits syllables.
+
 The waveform comes from the recording itself. Tap it to seek, then select **Start at** in **Share release** to copy that moment. Shared links open paused.
 
 ## Run locally

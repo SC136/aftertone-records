@@ -19,6 +19,21 @@
     { "role": "Release artwork", "name": "Aftertone Records" }
   ],
   "production_note": "The original synthesized recording was supplied for this edition. Aftertone Records created new cover artwork for the release.",
+  "lyrics": {
+    "bpm": 90,
+    "note": "Demo lyrics, written for this page. The recording is instrumental, so the words are timed to its beat grid rather than sung.",
+    "lines": [
+      {"beat": 16, "beats": 7, "text": "Pale moon hangs o-ver sil-ver seas"},
+      {"beat": 24, "beats": 7, "text": "Wa-ter turns but I stay still"},
+      {"beat": 32, "beats": 7, "text": "Fac-ing you the whole way round"},
+      {"beat": 40, "beats": 7, "text": "Heart-beat of the ti-dal hill"},
+      {"beat": 64, "beats": 7, "text": "Ti-dal lock, ti-dal lock, nev-er turn a-way"},
+      {"beat": 72, "beats": 7, "text": "Ti-dal lock, ti-dal lock, here we stay"},
+      {"beat": 80, "beats": 7, "text": "Four chords turn, the pulse holds true"},
+      {"beat": 88, "beats": 7, "text": "Ev-ery wave finds you"},
+      {"beat": 112, "beats": 7, "text": "Pale moon, pale moon, fade to blue"}
+    ]
+  },
   "audio": "assets/tidal-lock.mp3",
   "cover": "assets/tidal-lock-cover.jpg",
   "hero": "assets/tidal-lock-hero.webp",
