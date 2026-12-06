@@ -72,7 +72,7 @@ The current streaming buttons are labeled demo searches. Put direct HTTPS releas
 
 ## Production notes
 
-**Sound.** Low Orbit’s score lives in Python. It synthesizes the bells, pads, bass and drums before FFmpeg encodes the stereo MP3. To render it, install NumPy and SciPy, keep FFmpeg on your path, and run `python tools/render_track.py`. Tidal Lock uses a supplied code-generated recording and artwork made for its Aftertone edition. [Read the score](tools/render_track.py)
+**Sound.** Low Orbit’s score lives in Python. It synthesizes the bells, pads, bass and drums before FFmpeg encodes the stereo MP3. To render it, install NumPy and SciPy, keep FFmpeg on your path, and run `python tools/render_track.py`. Tidal Lock is synthesized the same way, with its own seeded generator, and Aftertone made new artwork for its edition. Both tracks come entirely from code. To render it, install NumPy, SciPy and SoundFile, keep FFmpeg on your path, and run `python tools/render_tidal_lock.py`. Output is identical on every run. [Read Low Orbit’s score](tools/render_track.py) · [Read Tidal Lock’s score](tools/render_tidal_lock.py)
 
 **Design.** Static HTML and CSS carry the record sleeves and liner notes. JavaScript handles the listening queue and timestamp sharing. Each page ships with its own Open Graph and Twitter/X card. The sleeve artwork is AI-generated. Instrument Serif and DM Sans are self-hosted. [Type licenses](assets/fonts/)
 

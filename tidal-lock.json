@@ -18,7 +18,7 @@
     { "role": "Sound source", "name": "Code-generated synthesis" },
     { "role": "Release artwork", "name": "Aftertone Records" }
   ],
-  "production_note": "The original synthesized recording was supplied for this edition. Aftertone Records created new cover artwork for the release.",
+  "production_note": "The recording is synthesized entirely in code (tools/render_tidal_lock.py). Aftertone Records created new cover artwork for the release.",
   "lyrics": {
     "bpm": 90,
     "note": "Demo lyrics, written for this page. The recording is instrumental, so the words are timed to its beat grid rather than sung.",
