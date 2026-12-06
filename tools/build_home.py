@@ -21,18 +21,19 @@ def signup_section(site):
         return ""
     when = date.fromisoformat(upcoming["date"])
     action = site.get("newsletter", {}).get("action", "")
-    form = ""
-    if action:
-        if urlsplit(action).scheme != "https" or not urlsplit(action).netloc:
-            raise ValueError("newsletter.action must be an absolute HTTPS URL")
-        form = (
-            f'<form class="signup-form" method="post" action="{escape(action, quote=True)}">'
-            '<label for="signup-email">Email address</label>'
-            '<div class="signup-row"><input id="signup-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com">'
-            '<input name="_gotcha" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" class="trap">'
-            '<button class="pill primary" type="submit">Notify me</button></div>'
-            '<p class="signup-note">One email when the record lands. No other mail.</p></form>'
-        )
+    live = bool(action)
+    if live and (urlsplit(action).scheme != "https" or not urlsplit(action).netloc):
+        raise ValueError("newsletter.action must be an absolute HTTPS URL")
+    # Without an endpoint the form runs as a demo: script.js shows the confirmation and nothing is sent.
+    note = "One email when the record lands. No other mail." if live else "Demo only: no email is sent or stored."
+    form = (
+        f'<form class="signup-form" method="post" action="{escape(action, quote=True) if live else "#"}"{"" if live else " data-demo"}>'
+        '<label for="signup-email">Email address</label>'
+        '<div class="signup-row"><input id="signup-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com">'
+        + ('<input name="_gotcha" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" class="trap">' if live else "")
+        + '<button class="pill primary" type="submit">Notify me</button></div>'
+        f'<p class="signup-note">{note}</p></form>'
+    )
     return (
         '<section id="next" class="next-release" aria-labelledby="next-title">'
         f'<div><p class="label-kicker">Coming {escape(when.strftime("%B %Y"))}</p>'

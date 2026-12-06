@@ -1,10 +1,9 @@
-// Runs in <head> before first paint so the saved or system theme never flashes.
+// Runs in <head> before first paint so the saved theme never flashes. Light is the default.
 (() => {
   const root = document.documentElement;
-  const dark = matchMedia("(prefers-color-scheme: dark)");
   let saved = null;
   try { saved = localStorage.getItem("theme"); } catch {}
-  const current = () => (saved === "light" || saved === "dark" ? saved : dark.matches ? "dark" : "light");
+  const current = () => (saved === "dark" ? "dark" : "light");
   function apply() {
     const theme = current();
     root.dataset.theme = theme;
@@ -13,7 +12,6 @@
     if (button) button.setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
   }
   apply();
-  dark.addEventListener("change", apply);
   addEventListener("DOMContentLoaded", () => {
     apply();
     document.querySelector("#theme-button")?.addEventListener("click", event => {

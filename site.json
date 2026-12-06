@@ -1,7 +1,7 @@
 {
   "newsletter": {
     "action": "",
-    "note": "Set action to a form endpoint that accepts POST (Formspree, Buttondown, Formsubmit and similar). While empty, the email form is hidden."
+    "note": "Set action to a form endpoint that accepts POST (Formspree, Buttondown, Formsubmit and similar). While empty, the form runs as a demo and sends nothing."
   },
   "next_release": {
     "catalog": "AT-003",

@@ -63,6 +63,15 @@
 .signup-row input[type="email"] { flex: 1; min-width: 0; border: 1px solid #aaa99e; border-radius: 99px; padding: .65rem 1.1rem; background: #fffefa; color: var(--ink); }
 .signup-row .trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .signup-note { margin-top: .6rem; font-size: .8rem; color: var(--muted); }
+.toast { position: fixed; z-index: 10; left: 50%; bottom: 1.5rem; display: flex; align-items: center; gap: .85rem; max-width: min(26rem, calc(100% - 2rem)); padding: .85rem 1.15rem .85rem .95rem; border: 0; border-radius: 12px; background: var(--ink); color: var(--paper); font: inherit; text-align: left; box-shadow: 0 14px 44px #1718104d; cursor: pointer; transform: translate(-50%, 140%) scale(.92); opacity: 0; transition: transform .45s cubic-bezier(.2, 1.3, .4, 1), opacity .3s; }
+.toast.is-visible { transform: translate(-50%, 0) scale(1); opacity: 1; }
+.toast-mark { flex: none; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--orange); }
+.toast-mark path { fill: none; stroke: #231e14; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 24; stroke-dashoffset: 24; }
+.toast.is-visible .toast-mark path { animation: draw-check .5s .25s ease-out forwards; }
+@keyframes draw-check { to { stroke-dashoffset: 0; } }
+.toast strong, .toast small { display: block; }
+.toast small { opacity: .75; font-size: .8rem; overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) { .toast { transition: opacity .2s; } .toast.is-visible .toast-mark path { animation: none; stroke-dashoffset: 0; } }
 [data-theme="dark"] .next-release .label-kicker { color: #ffab85; }
 [data-theme="dark"] .signup-row input[type="email"] { background: #1d1e17; border-color: #55574a; }
 [data-theme="dark"] .catalogue-head { border-bottom-color: #55574a; }
