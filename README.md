@@ -2,14 +2,14 @@
 
 **A release site for music composed in code.** Aftertone is a fictional electronic label with two singles. Each one has a listening page for fans and a downloadable kit for writers, built from the same artwork, audio and credits.
 
-**[Listen to Low Orbit](https://sc.is-a.dev/aftertone-records/releases/low-orbit/)** · [Browse the label](https://sc.is-a.dev/aftertone-records/) · [Run locally](#run-locally)
+**[Listen to Low Orbit](https://sc.is-a.dev/aftertone-records/releases/low-orbit/)** · [Catalogue](https://sc.is-a.dev/aftertone-records/) · [Run locally](#run-locally)
 
 ## The catalogue
 
-| Single | Recording | Press kit |
-| --- | --- | --- |
-| **[Low Orbit](https://sc.is-a.dev/aftertone-records/releases/low-orbit/)**<br>Mira Vale | Downtempo electronic · 1:16<br>78 BPM · F♯ minor | [AT–001 ZIP](https://sc.is-a.dev/aftertone-records/assets/press-kit.zip) |
-| **[Tidal Lock](https://sc.is-a.dev/aftertone-records/releases/tidal-lock/)**<br>Juniper Static | Synthwave · 1:30<br>D minor | [AT–002 ZIP](https://sc.is-a.dev/aftertone-records/assets/tidal-lock-press-kit.zip) |
+| Recording | Press kit |
+| --- | --- |
+| **[Low Orbit](https://sc.is-a.dev/aftertone-records/releases/low-orbit/)** by Mira Vale<br>1:16 · Downtempo electronic · 78 BPM · F♯ minor | [AT‑001](https://sc.is-a.dev/aftertone-records/assets/press-kit.zip) |
+| **[Tidal Lock](https://sc.is-a.dev/aftertone-records/releases/tidal-lock/)** by Juniper Static<br>1:30 · Synthwave · D minor | [AT‑002](https://sc.is-a.dev/aftertone-records/assets/tidal-lock-press-kit.zip) |
 
 ### Inside Low Orbit
 
