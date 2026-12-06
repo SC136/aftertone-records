@@ -27,6 +27,7 @@
       {"beat": 24, "beats": 7, "text": "Wa-ter turns but I stay still"},
       {"beat": 32, "beats": 7, "text": "Fac-ing you the whole way round"},
       {"beat": 40, "beats": 7, "text": "Heart-beat of the ti-dal hill"},
+      {"beat": 47, "beats": 17, "text": "♪ Instrumental break", "rest": true},
       {"beat": 64, "beats": 7, "text": "Ti-dal lock, ti-dal lock, nev-er turn a-way"},
       {"beat": 72, "beats": 7, "text": "Ti-dal lock, ti-dal lock, here we stay"},
       {"beat": 80, "beats": 7, "text": "Four chords turn, the pulse holds true"},

@@ -28,6 +28,7 @@
       {"beat": 40, "beats": 7, "text": "Soft as the dust of a sleep-ing moon"},
       {"beat": 48, "beats": 7, "text": "Un-der the pulse the whole world sways"},
       {"beat": 56, "beats": 7, "text": "We drift in cir-cles, nev-er a-lone"},
+      {"beat": 63, "beats": 9, "text": "♪ Drums drop out", "rest": true},
       {"beat": 72, "beats": 7, "text": "Low or-bit, low or-bit, hold me here"},
       {"beat": 80, "beats": 7, "text": "Low or-bit, low or-bit, calm and clear"},
       {"beat": 88, "beats": 8, "text": "A-bove, a-bove, un-til the end"}

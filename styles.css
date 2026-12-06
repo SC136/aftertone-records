@@ -171,6 +171,8 @@ h1 { margin: .82rem 0 .34rem -.04em; font-size: clamp(6.25rem,8.8vw,9.25rem); li
 .lyric-line.is-past { color: var(--ink); }
 .lyric-line.is-active { color: var(--muted); }
 .word { white-space: nowrap; }
+.lyric-line.is-rest { font-style: italic; font-size: clamp(1.1rem,1.6vw,1.4rem); }
+.lyric-line.is-rest.is-active { color: var(--lyric-lit); }
 .lyric-line.is-active .syl { color: transparent; background: linear-gradient(90deg, var(--lyric-lit) calc(var(--p, 0) * 100%), var(--muted) calc(var(--p, 0) * 100%)); -webkit-background-clip: text; background-clip: text; }
 .release-info { margin: 2.65rem 0 2.5rem; display: grid; grid-template-columns: 1.26fr 1fr; gap: clamp(2.5rem,7vw,7.5rem); }
 .release-info section { scroll-margin-top: 1.5rem; }

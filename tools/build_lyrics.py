@@ -16,6 +16,9 @@ def render_lyrics(lyrics):
         if start < previous_end:
             raise ValueError(f'Lyric line overlaps the previous one: {line["text"]}')
         previous_end = end
+        if line.get("rest"):  # An instrumental marker: highlighted as a whole, no syllables.
+            items.append(f'<li class="lyric-line is-rest" data-start="{start:.2f}" data-end="{end:.2f}">{escape(line["text"])}</li>')
+            continue
         words = [word.split("-") for word in line["text"].split()]
         weights = [1 + len(syllable) for word in words for syllable in word]
         total, clock, markup = sum(weights), start, []
