@@ -32,9 +32,16 @@
 .sleeve-display { position: relative; min-width: 0; aspect-ratio: 1.55; isolation: isolate; }
 .record-sleeve { display: block; position: absolute; width: 57%; box-shadow: 2px 12px 24px #080e0aa6; border: 1px solid #85857677; text-decoration: none; background: #171d17; }
 .record-sleeve img { width: 100%; height: auto; display: block; }
-.sleeve-0 { z-index: 2; left: 3%; top: 12%; transform: rotate(-7deg); }
-.sleeve-1 { z-index: 1; right: 2%; top: 0; transform: rotate(9deg); }
-.record-sleeve:hover, .record-sleeve:focus-visible { z-index: 3; }
+.record-sleeve { --r: 0deg; --y: 0px; --s: 1; transform: translateY(var(--y)) rotate(var(--r)) scale(var(--s)); transition: transform .4s cubic-bezier(.2, .9, .25, 1.15), box-shadow .4s, filter .4s; }
+.sleeve-0 { z-index: 2; left: 3%; top: 12%; --r: -7deg; }
+.sleeve-1 { z-index: 1; right: 2%; top: 0; --r: 9deg; }
+.record-sleeve:focus-visible { z-index: 3; --y: -14px; --s: 1.06; --r: -2deg; box-shadow: 4px 26px 40px #080e0acc; }
+.sleeve-1:focus-visible { --r: 3deg; }
+@media (hover: hover) {
+  .record-sleeve:hover { z-index: 3; --y: -14px; --s: 1.06; --r: -2deg; box-shadow: 4px 26px 40px #080e0acc; }
+  .sleeve-1:hover { --r: 3deg; }
+  .sleeve-display:has(.record-sleeve:hover) .record-sleeve:not(:hover) { filter: brightness(.72); }
+}
 .catalogue { margin-top: clamp(2.25rem, 3.8vw, 4rem); scroll-margin-top: 1rem; }
 .catalogue-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-bottom: .8rem; border-bottom: 1px solid #8e8d82; }
 .catalogue-head > span, .record-id { color: var(--muted); }
